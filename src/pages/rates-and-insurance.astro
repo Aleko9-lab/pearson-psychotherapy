@@ -1,0 +1,464 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const insurers = [
+  'Canada Life (incl. PSHCP)',
+  'Sun Life',
+  'Manulife',
+  'Desjardins Insurance',
+  'iA Financial (Industrial Alliance)',
+  'Chambers of Commerce Group Insurance',
+  'Beneva',
+  'Equitable Life',
+  'Empire Life',
+  'Cowan',
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': 'https://pearsonpsychotherapyclinic.ca/rates-and-insurance#webpage',
+      url: 'https://pearsonpsychotherapyclinic.ca/rates-and-insurance',
+      name: 'Therapy Rates & Insurance Direct Billing in Ottawa | Pearson Psychotherapy Clinic',
+      description:
+        'Psychotherapy rates ($185 / 50 min, HST-exempt) and direct billing in Ottawa (Findlay Creek) and across Ontario for Sun Life, Canada Life (PSHCP), Manulife, Desjardins, and TELUS Health eClaims.',
+      inLanguage: 'en-CA',
+      about: {
+        '@id': 'https://pearsonpsychotherapyclinic.ca/#clinic',
+      },
+    },
+    {
+      '@type': 'Service',
+      name: 'Individual Psychotherapy Sessions',
+      serviceType: 'Psychotherapy',
+      provider: {
+        '@id': 'https://pearsonpsychotherapyclinic.ca/#clinic',
+      },
+      areaServed: [
+        { '@type': 'City', name: 'Ottawa' },
+        { '@type': 'AdministrativeArea', name: 'Ontario' },
+      ],
+      offers: [
+        {
+          '@type': 'Offer',
+          name: 'Free 15-Minute Phone Consultation',
+          price: '0',
+          priceCurrency: 'CAD',
+        },
+        {
+          '@type': 'Offer',
+          name: 'In-Person Therapy Session (50 Minutes)',
+          price: '185',
+          priceCurrency: 'CAD',
+        },
+        {
+          '@type': 'Offer',
+          name: 'Virtual Video Therapy Session (50 Minutes)',
+          price: '185',
+          priceCurrency: 'CAD',
+        },
+        {
+          '@type': 'Offer',
+          name: 'Over-the-Phone Therapy Session (50 Minutes)',
+          price: '185',
+          priceCurrency: 'CAD',
+        },
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://pearsonpsychotherapyclinic.ca/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Rates & Insurance',
+          item: 'https://pearsonpsychotherapyclinic.ca/rates-and-insurance',
+        },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title="Therapy Rates & Insurance Direct Billing in Ottawa | Pearson Psychotherapy Clinic"
+  description="Transparent psychotherapy rates ($185 / 50 min, HST-exempt) and direct billing in Findlay Creek, Ottawa South & online across Ontario. Direct billing via Sun Life & TELUS Health eClaims (Canada Life / PSHCP, Manulife, Desjardins)."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <div
+    class="rates-page-wrapper"
+    style="background-image: url('/images/bg-watercolor.jpg');"
+  >
+    <div class="rates-container">
+      <!-- Breadcrumbs -->
+      <nav aria-label="Breadcrumb" class="rates-breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span class="rates-breadcrumb-current">Rates &amp; Insurance</span>
+      </nav>
+
+      <!-- Editorial Header -->
+      <header class="rates-header">
+        <h1 class="text-3xl sm:text-4xl font-bold text-[#145359] leading-tight tracking-tight">
+          Psychotherapy Rates &amp; Insurance Direct Billing
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-[#2b3a3a]/85 leading-relaxed">
+          Transparent session fees for in-person therapy in Findlay Creek (Ottawa South) and virtual or phone care across Ontario. Psychotherapy provided by a Registered Psychotherapist (RP) is <strong>HST-exempt</strong>, and direct billing is available for most major insurers.
+        </p>
+      </header>
+
+      <!-- SECTION 1: SESSION RATES -->
+      <section class="rates-section">
+        <!-- Free Consultation Card -->
+        <div class="max-w-xs mx-auto bg-[#dce4df]/90 backdrop-blur-xs rounded-lg p-5 border border-[#b9c9c0] text-center shadow-xs">
+          <div class="border border-[#a8bab0] rounded p-4 mb-4 flex items-center justify-center">
+            <img
+              src="/images/icons/consultation.png"
+              alt="Free 15 Minute Consultation Call"
+              class="h-24 w-auto object-contain mix-blend-multiply"
+            />
+          </div>
+          <div class="border border-[#a8bab0] rounded p-3">
+            <h2 class="text-sm font-bold text-[#145359]">
+              FREE 15 Minute Consultation Call
+            </h2>
+            <p class="mt-2 text-xs text-[#2b3a3a] leading-relaxed">
+              Unsure if therapy is the right fit? Book a brief, no-pressure phone call with Kristina to discuss your goals and ask questions before scheduling your first session.
+            </p>
+          </div>
+          <a
+            href="/book-now"
+            class="mt-5 inline-block px-7 py-2 rounded bg-[#4a80a8] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3a698c] transition"
+          >
+            Book Now
+          </a>
+        </div>
+
+        <!-- 3 Paid Session Cards: In-Person -> Virtual -> Phone -->
+        <div class="session-grid">
+          <!-- In-Person -->
+          <div class="bg-[#dce4df]/90 backdrop-blur-xs rounded-lg p-5 border border-[#b9c9c0] flex flex-col justify-between text-center shadow-xs">
+            <div>
+              <div class="border border-[#a8bab0] rounded p-3 mb-4 h-36 flex items-center justify-center">
+                <img
+                  src="/images/icons/in-person-session.png"
+                  alt="In-Person Therapy Session"
+                  class="max-h-28 w-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <div class="border border-[#a8bab0] rounded p-3">
+                <h2 class="text-sm font-bold text-[#145359]">In-Person Therapy Session</h2>
+                <p class="mt-2 text-xs text-[#2b3a3a] leading-relaxed">
+                  Face-to-face 50-minute sessions at our private Findlay Creek office (free on-site parking).
+                </p>
+                <ul class="mt-3 text-xs text-left text-[#2b3a3a] space-y-2 list-disc pl-4 leading-relaxed">
+                  <li><strong>The Benefit:</strong> Direct human connection and non-verbal communication in a calm, dedicated therapeutic space.</li>
+                  <li><strong>Best For:</strong> Clients in Findlay Creek, Greely, Riverside South, and Ottawa South seeking a grounded setting away from home or work.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-5">
+              <p class="text-base font-bold text-[#145359]">$185 <span class="text-xs font-normal text-[#2b3a3a]">/ 50 min</span></p>
+              <a
+                href="/book-now"
+                class="mt-2.5 inline-block px-7 py-2 rounded bg-[#4a80a8] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3a698c] transition"
+              >
+                Book Now
+              </a>
+            </div>
+          </div>
+
+          <!-- Virtual -->
+          <div class="bg-[#dce4df]/90 backdrop-blur-xs rounded-lg p-5 border border-[#b9c9c0] flex flex-col justify-between text-center shadow-xs">
+            <div>
+              <div class="border border-[#a8bab0] rounded p-3 mb-4 h-36 flex items-center justify-center">
+                <img
+                  src="/images/icons/virtual-session.png"
+                  alt="Virtual Therapy Session"
+                  class="max-h-28 w-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <div class="border border-[#a8bab0] rounded p-3">
+                <h2 class="text-sm font-bold text-[#145359]">Virtual Therapy Session</h2>
+                <p class="mt-2 text-xs text-[#2b3a3a] leading-relaxed">
+                  Secure, PHIPA-compliant 50-minute video sessions available anywhere in Ontario.
+                </p>
+                <ul class="mt-3 text-xs text-left text-[#2b3a3a] space-y-2 list-disc pl-4 leading-relaxed">
+                  <li><strong>The Benefit:</strong> Full visual connection with the flexibility to stay consistent from home or work—no commute required.</li>
+                  <li><strong>Best For:</strong> Busy professionals, parents, or anyone who feels most comfortable opening up in their own space.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-5">
+              <p class="text-base font-bold text-[#145359]">$185 <span class="text-xs font-normal text-[#2b3a3a]">/ 50 min</span></p>
+              <a
+                href="/book-now"
+                class="mt-2.5 inline-block px-7 py-2 rounded bg-[#4a80a8] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3a698c] transition"
+              >
+                Book Now
+              </a>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="bg-[#dce4df]/90 backdrop-blur-xs rounded-lg p-5 border border-[#b9c9c0] flex flex-col justify-between text-center shadow-xs">
+            <div>
+              <div class="border border-[#a8bab0] rounded p-3 mb-4 h-36 flex items-center justify-center overflow-hidden">
+                <img
+                  src="/images/icons/phone-session.jpg"
+                  alt="Phone Therapy Session"
+                  class="max-h-32 w-auto object-contain mix-blend-multiply brightness-110 contrast-125"
+                  style="transform: translateY(10px) scale(1.15);"
+                />
+              </div>
+              <div class="border border-[#a8bab0] rounded p-3">
+                <h2 class="text-sm font-bold text-[#145359]">Phone Therapy Session</h2>
+                <p class="mt-2 text-xs text-[#2b3a3a] leading-relaxed">
+                  Focused, audio-only 50-minute sessions conducted via a private, secure phone line.
+                </p>
+                <ul class="mt-3 text-xs text-left text-[#2b3a3a] space-y-2 list-disc pl-4 leading-relaxed">
+                  <li><strong>The Benefit:</strong> Eliminates screen fatigue and often helps clients speak more candidly and focus deeply on their thoughts.</li>
+                  <li><strong>Best For:</strong> Clients who prefer voice-only sessions or have limited internet bandwidth anywhere in Ontario.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-5">
+              <p class="text-base font-bold text-[#145359]">$185 <span class="text-xs font-normal text-[#2b3a3a]">/ 50 min</span></p>
+              <a
+                href="/book-now"
+                class="mt-2.5 inline-block px-7 py-2 rounded bg-[#4a80a8] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3a698c] transition"
+              >
+                Book Now
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: DIRECT BILLING & EXTENDED HEALTH INSURANCE -->
+      <section class="insurance-card">
+        <div class="insurance-header">
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#145359]">
+            Direct Billing &amp; Extended Health Insurance
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-[#2b3a3a]/90 leading-relaxed max-w-2xl mx-auto">
+            Psychotherapy provided by a <strong>Registered Psychotherapist (CRPO)</strong> is covered by most extended health benefit plans in Ontario—including the <strong>Public Service Health Care Plan (PSHCP)</strong>. To reduce out-of-pocket costs, we offer direct billing through <strong>Sun Life</strong> and <strong>TELUS Health eClaims</strong>.
+          </p>
+        </div>
+
+        <!-- Participating Insurers Pill Grid -->
+        <div class="insurer-pills-wrapper">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#145359] text-center mb-4">
+            Participating Direct Billing Insurers
+          </p>
+          <ul class="insurer-pills">
+            {insurers.map((insurer) => (
+              <li class="insurer-pill">{insurer}</li>
+            ))}
+          </ul>
+          <p class="mt-4 text-xs text-center text-[#526060] leading-relaxed">
+            Direct billing is submitted electronically through <strong>Sun Life</strong> and the <strong>TELUS Health eClaims</strong> network.
+          </p>
+        </div>
+
+        <!-- Future Placeholder: Medavie Blue Cross (VAC / RCMP / CAF) & Green Shield can be inserted right here once verified -->
+
+        <!-- 3-Column Billing & Policy Details -->
+        <div class="policy-grid">
+          <div class="policy-box">
+            <h3 class="text-sm font-bold text-[#145359] mb-2">Check Your Plan Rules</h3>
+            <p class="text-xs sm:text-sm text-[#2b3a3a]/90 leading-relaxed">
+              Direct billing eligibility depends on your individual policy—some plans require clients to pay upfront and submit receipts manually. We recommend confirming your coverage for a <strong>Registered Psychotherapist (RP)</strong> and your annual maximum before your first session.
+            </p>
+          </div>
+
+          <div class="policy-box">
+            <h3 class="text-sm font-bold text-[#145359] mb-2">Official CRPO Receipts</h3>
+            <p class="text-xs sm:text-sm text-[#2b3a3a]/90 leading-relaxed">
+              If your insurer is not listed above—or if your plan does not permit direct billing—you will receive an official receipt after every session containing Kristina’s <strong>CRPO registration number</strong> for quick reimbursement (or for claiming as a medical expense on your taxes).
+            </p>
+          </div>
+
+          <div class="policy-box">
+            <h3 class="text-sm font-bold text-[#145359] mb-2">No Referral &amp; Cancellation Policy</h3>
+            <p class="text-xs sm:text-sm text-[#2b3a3a]/90 leading-relaxed">
+              No doctor’s referral is required to book psychotherapy in Ontario (though some insurers ask for one—check your booklet). We kindly request at least <strong>24 hours’ notice</strong> to cancel or reschedule an appointment; late cancellations or missed sessions are subject to the full session fee.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom CTA -->
+      <section class="mt-14 bg-[#1b3a44] text-white rounded-2xl p-8 sm:p-12 text-center shadow-sm">
+        <h2 class="text-2xl font-bold text-white">
+          Have Questions About Coverage or Getting Started?
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-white/85 max-w-xl mx-auto leading-relaxed">
+          Book a free 15-minute phone consultation to talk through your goals, scheduling, and insurance questions—no pressure, no obligation.
+        </p>
+        <div class="mt-7 flex flex-wrap justify-center gap-3">
+          <a
+            href="/book-now"
+            class="px-8 py-3 rounded bg-[#4a80a8] text-white text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-[#3a698c] transition shadow-xs"
+          >
+            Book a Free Consultation
+          </a>
+          <a
+            href="/faq"
+            class="px-7 py-3 rounded bg-white/10 border border-white/25 text-white text-xs sm:text-sm font-semibold hover:bg-white/20 transition"
+          >
+            Read Our FAQ
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .rates-page-wrapper {
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 4.5rem 1.25rem 6rem;
+  }
+
+  @media (min-width: 640px) {
+    .rates-page-wrapper {
+      padding: 6.5rem 2rem 7rem;
+    }
+  }
+
+  .rates-container {
+    max-width: 1024px;
+    margin: 0 auto;
+    color: #2b3a3a;
+  }
+
+  .rates-breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #526060;
+    margin-bottom: 2.25rem;
+  }
+
+  .rates-breadcrumb a {
+    color: #526060;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .rates-breadcrumb a:hover {
+    color: #145359;
+    text-decoration: underline;
+  }
+
+  .rates-breadcrumb-current {
+    font-weight: 600;
+    color: #145359;
+  }
+
+  .rates-header {
+    max-width: 44rem;
+    margin: 0 auto;
+    text-align: center;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid #b9c9c0;
+  }
+
+  .rates-section {
+    margin-top: 3.5rem;
+  }
+
+  .session-grid {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .session-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .insurance-card {
+    margin-top: 4rem;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(4px);
+    border: 1px solid #dce4df;
+    border-radius: 1.25rem;
+    padding: 2rem 1.5rem;
+    box-shadow: 0 2px 8px rgba(20, 83, 89, 0.04);
+  }
+
+  @media (min-width: 640px) {
+    .insurance-card {
+      padding: 3rem 2.5rem;
+    }
+  }
+
+  .insurance-header {
+    text-align: center;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #dce4df;
+  }
+
+  .insurer-pills-wrapper {
+    margin-top: 2rem;
+  }
+
+  .insurer-pills {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+  }
+
+  .insurer-pill {
+    background: #eef4f2;
+    border: 1px solid #c5d4cc;
+    color: #145359;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+  }
+
+  .policy-grid {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .policy-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .policy-box {
+    background: #f6f9f8;
+    border: 1px solid #dce4df;
+    border-radius: 0.85rem;
+    padding: 1.35rem;
+  }
+</style>

@@ -1,0 +1,158 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Registered Psychotherapy & Counselling in Ottawa (Findlay Creek) and online across Ontario. Specializing in Anxiety, Relationship Issues, and Trauma.',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, 'https://pearsonpsychotherapyclinic.ca');
+
+const services = [
+  { name: 'Anxiety', href: '/services/anxiety' },
+  { name: 'Relationship Issues', href: '/services/relationship-issues' },
+  { name: 'Self-Esteem Issues', href: '/services/self-esteem' },
+  { name: 'Depression', href: '/services/depression' },
+  { name: 'Anger Management', href: '/services/anger-management' },
+  { name: 'Trauma', href: '/services/trauma' },
+];
+---
+
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pearson Psychotherapy Clinic" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content="en_CA" />
+
+    <title>{title}</title>
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen bg-[#f6f8f7] text-[#2b3a3a] antialiased">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200/80 shadow-xs">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-3 shrink-0">
+          <img
+            src="/images/logo.jpg"
+            alt="Pearson Psychotherapy Clinic Logo"
+            class="h-12 w-12 object-contain rounded-full"
+          />
+          <div class="leading-tight">
+            <span class="block text-base sm:text-lg font-bold text-[#1f3b44]">
+              Pearson Psychotherapy Clinic
+            </span>
+            <span class="block text-[11px] sm:text-xs text-gray-600">
+              Rooted in confidence, resilience, and lasting change.
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#2b3a3a]">
+          <a href="/#about" class="hover:text-[#165359] transition">About Therapist</a>
+
+          <div class="relative group py-2">
+            <a href="/#services" class="hover:text-[#165359] transition inline-flex items-center gap-1">
+              Services
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <div class="absolute left-0 top-full hidden group-hover:block w-52 pt-1">
+              <div class="bg-white rounded-lg shadow-lg border border-gray-100 py-2">
+                {services.map((service) => (
+                  <a
+                    href={service.href}
+                    class="block px-4 py-2 text-sm text-[#2b3a3a] hover:bg-[#eef4f2] hover:text-[#165359] transition"
+                  >
+                    {service.name}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <a href="/rates-and-insurance" class="hover:text-[#165359] transition">Rates &amp; Insurance</a>
+          <a href="/#contact" class="hover:text-[#165359] transition">Contact</a>
+          <a href="/faq" class="hover:text-[#165359] transition">FAQ</a>
+          <a
+            href="/book-now"
+            class="px-4 py-2 rounded bg-[#4a80a8] text-white text-xs font-bold tracking-wider uppercase hover:bg-[#3a698c] transition"
+          >
+            Book Now
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          class="md:hidden p-2 rounded text-[#1f3b44] hover:bg-gray-100"
+          aria-label="Toggle Menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3 text-sm">
+        <a href="/#about" class="block py-1 hover:text-[#165359]">About Therapist</a>
+        <div class="space-y-1">
+          <a href="/#services" class="block py-1 font-semibold text-[#165359]">Services</a>
+          <div class="pl-4 space-y-1 border-l-2 border-[#dce4df]">
+            {services.map((service) => (
+              <a href={service.href} class="block py-1 text-gray-600 hover:text-[#165359]">
+                {service.name}
+              </a>
+            ))}
+          </div>
+        </div>
+        <a href="/#rates" class="block py-1 hover:text-[#165359]">Rates</a>
+        <a href="/#contact" class="block py-1 hover:text-[#165359]">Contact</a>
+        <a href="/faq" class="block py-1 hover:text-[#165359]">FAQ</a>
+        <a
+          href="/book-now"
+          class="block text-center py-2.5 rounded bg-[#4a80a8] text-white font-bold uppercase text-xs tracking-wider"
+        >
+          Book Now
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="bg-[#1b3a44] text-white/85 py-8 px-6 text-center text-xs">
+      <div class="max-w-5xl mx-auto space-y-2">
+        <p class="font-semibold text-white">Pearson Psychotherapy Clinic</p>
+        <p>201-2609 Fenton Rd, Ottawa, ON K1T 3T8 (Findlay Creek) &bull; Virtual Therapy Across Ontario</p>
+        <p class="text-white/60 pt-2">&copy; {new Date().getFullYear()} Pearson Psychotherapy Clinic. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn?.addEventListener('click', () => {
+        menu?.classList.toggle('hidden');
+      });
+    </script>
+  </body>
+</html>

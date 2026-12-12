@@ -1,0 +1,471 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  {
+    title: 'Anxiety',
+    description: 'Find relief from persistent worry and build effective tools to manage stress.',
+    href: '/services/anxiety',
+    icon: '/images/icons/anxiety.png',
+  },
+  {
+    title: 'Relationship Issues',
+    description: 'Navigate conflict, improve communication, and strengthen connections.',
+    href: '/services/relationship-issues',
+    icon: '/images/icons/relationship-issues.png',
+  },
+  {
+    title: 'Self-Esteem Issues',
+    description: 'Develop a positive self-view and cultivate inner resilience.',
+    href: '/services/self-esteem',
+    icon: '/images/icons/self-esteem.png',
+  },
+  {
+    title: 'Depression',
+    description: 'Understand its roots, build healthier coping strategies, and reconnect with a sense of hope.',
+    href: '/services/depression',
+    icon: '/images/icons/depression.png',
+  },
+  {
+    title: 'Anger Management',
+    description: 'Identify your triggers and learn healthy ways to express and process anger.',
+    href: '/services/anger-management',
+    icon: '/images/icons/anger-management.png',
+  },
+  {
+    title: 'Trauma',
+    description: 'Process past experiences in a safe space to move forward with healing.',
+    href: '/services/trauma',
+    icon: '/images/icons/trauma.png',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'MedicalBusiness',
+      '@id': 'https://pearsonpsychotherapyclinic.ca/#clinic',
+      name: 'Pearson Psychotherapy Clinic',
+      url: 'https://pearsonpsychotherapyclinic.ca/',
+      image: 'https://pearsonpsychotherapyclinic.ca/images/logo.jpg',
+      description:
+        'Registered Psychotherapy & Counselling for teens and adults in Findlay Creek, Ottawa South, and online across Ontario. Specializing in Anxiety, Relationship Issues, Anger Management, Depression, Self-Esteem, and Trauma.',
+      telephone: '+1-613-698-5115',
+      email: 'kristinapearson.counselling@gmail.com',
+      priceRange: '$185',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '201-2609 Fenton Rd',
+        addressLocality: 'Ottawa',
+        addressRegion: 'ON',
+        postalCode: 'K1T 3T8',
+        addressCountry: 'CA',
+      },
+      areaServed: [
+        { '@type': 'City', name: 'Ottawa' },
+        { '@type': 'Place', name: 'Findlay Creek' },
+        { '@type': 'Place', name: 'Greely' },
+        { '@type': 'Place', name: 'Riverside South' },
+        { '@type': 'AdministrativeArea', name: 'Ontario' },
+      ],
+      founder: {
+        '@type': 'Person',
+        name: 'Kristina Pearson',
+        jobTitle: 'Clinical Director & Registered Psychotherapist (CRPO)',
+      },
+    },
+  ],
+};
+---
+
+<Layout
+  title="Registered Psychotherapy & Counselling in Ottawa (Findlay Creek) | Pearson Psychotherapy Clinic"
+  description="Compassionate individual psychotherapy for teens and adults in Findlay Creek, Ottawa South, and online across Ontario. Book a free 15-minute consultation."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <!-- HERO SECTION -->
+  <section
+    class="relative bg-cover bg-center py-24 sm:py-32 px-6 text-center"
+    style="background-image: url('/images/hero-forest.jpg');"
+  >
+    <div class="absolute inset-0 bg-white/55"></div>
+    <div class="relative z-10 max-w-2xl mx-auto">
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#145359] leading-tight">
+        Registered Psychotherapy &amp; Counselling in Ottawa (Findlay Creek)
+      </h1>
+      <p class="mt-5 text-sm sm:text-base text-[#1f2d2e] font-medium max-w-xl mx-auto leading-relaxed">
+        Specializing in Anxiety, Relationship Issues and Trauma. Conveniently located for clients in Findlay Creek, Greely, and Ottawa South.
+      </p>
+      <div class="mt-8">
+        <a
+          href="/book-now"
+          class="inline-block px-7 py-3 rounded bg-[#1b3c70] text-white text-sm font-semibold tracking-wide shadow hover:bg-[#142e57] transition"
+        >
+          Book a Free 15 Minute Consultation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WATERCOLOR BACKGROUND WRAPPER -->
+  <div
+    class="bg-fixed bg-cover bg-center"
+    style="background-image: url('/images/bg-watercolor.jpg');"
+  >
+    <!-- ABOUT KRISTINA SECTION -->
+    <section id="about" class="py-16 sm:py-20 px-6">
+      <div class="max-w-4xl mx-auto grid md:grid-cols-12 gap-8 items-start">
+        <!-- Headshot + Credentials -->
+        <div class="md:col-span-5 flex flex-col items-center text-center">
+          <img
+            src="/images/kristina.avif"
+            alt="Kristina Pearson, Registered Psychotherapist in Ottawa"
+            class="w-60 sm:w-64 h-auto rounded shadow-md object-cover"
+          />
+          <div class="mt-5 text-xs text-[#2b3a3a] space-y-2 leading-relaxed">
+            <p class="font-bold uppercase tracking-wider text-[#145359]">Credentials</p>
+            <p>
+              <strong class="block">Registered Psychotherapist</strong>
+              College of Registered Psychotherapists of Ontario
+            </p>
+            <p>
+              <strong class="block">Master of Arts Counselling Psychology</strong>
+              Yorkville University
+            </p>
+            <p>
+              <strong class="block">Bachelor of Arts Honours Psychology</strong>
+              Carleton University
+            </p>
+            <p>
+              <strong class="block">Applied Suicide Intervention Skills Training</strong>
+              The Distress Centre of Ottawa
+            </p>
+          </div>
+        </div>
+
+        <!-- Bio Card -->
+        <div class="md:col-span-7 flex flex-col items-center">
+          <div class="bg-[#dce4df]/90 backdrop-blur-xs rounded-xl p-6 sm:p-8 shadow-sm text-sm leading-relaxed space-y-4">
+            <div class="text-center">
+              <h2 class="text-2xl font-bold text-[#1a2b2b]">Kristina Pearson</h2>
+              <p class="text-xs font-bold text-[#2b3a3a] mt-1">
+                Clinical Director / Registered Psychotherapist
+              </p>
+            </div>
+            <p>
+              At Pearson Psychotherapy Clinic, I am dedicated to supporting teenagers and adults on their mental health journeys. I believe every person has the capacity to heal and grow, and that therapy provides the guidance and support needed to access that potential. As a team, we work to transform challenges into opportunities for deeper resilience and meaning.
+            </p>
+            <p>
+              My specialties include helping those who struggle with anger, emotional reactivity, conflict, or harmful relationship patterns. I teach clients how to build emotional regulation, understand the roots of their behavior, and create healthier ways of connecting. I value working with individuals who want to break old cycles, show up differently in relationships, and make meaningful change in how they treat themselves and the people they care about.
+            </p>
+            <p>
+              Using a person-centered approach and evidence-based care, I provide you with strategies and perspectives to help you flourish. Let's get connected.
+            </p>
+          </div>
+          <a
+            href="/book-now"
+            class="mt-6 inline-block px-8 py-2.5 rounded bg-[#4a80a8] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3a698c] transition shadow-xs"
+          >
+            Book Now
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION (Matches Wix: Open on Watercolor Background with Custom Icons) -->
+    <section id="services" class="py-16 px-6">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#145359]">Services</h2>
+        <div class="mt-12 grid sm:grid-cols-2 md:grid-cols-3 gap-x-10 gap-y-12">
+          {services.map((service) => (
+            <a
+              href={service.href}
+              class="group flex flex-col items-center text-center transition hover:-translate-y-1"
+            >
+              <img
+                src={service.icon}
+                alt={`${service.title} therapy icon`}
+                class="h-20 w-20 object-contain mb-4 mix-blend-multiply transition group-hover:scale-105"
+              />
+              <h3 class="text-lg font-bold text-[#1a2b2b] group-hover:text-[#145359] transition leading-snug">
+                {service.title}
+              </h3>
+              <p class="mt-2.5 text-xs text-[#2b3a3a] leading-relaxed max-w-[200px]">
+                {service.description}
+              </p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- RATES & SESSION TYPES SECTION (In-Person -> Virtual -> Phone) -->
+    <section id="rates" class="py-16 px-6">
+      <div class="max-w-5xl mx-auto">
+        <!-- Free Consultation Card -->
+        <div class="max-w-xs mx-auto bg-[#dce4df]/90 backdrop-blur-xs rounded-lg p-5 border border-[#b9c9c0] text-center shadow-xs">
+          <div class="border border-[#a8bab0] rounded p-4 mb-4 flex items-center justify-center">
+            <img
+              src="/images/icons/consultation.png"
+              alt="Free 15 Minute Consultation Call"
+              class="h-24 w-auto object-contain mix-blend-multiply"
+            />
+          </div>
+          <div class="border border-[#a8bab0] rounded p-3">
+            <h3 class="text-sm font-bold text-[#145359]">
+              FREE 15 Minute Consultation Call
+            </h3>
+            <p class="mt-2 text-xs text-[#2b3a3a] leading-relaxed">
+              Feeling unsure if therapy is right for you? A consultation call offers you the opportunity to assess whether Pearson Psychotherapy Clinic's approach and style align with your needs. Let's get in touch!
+            </p>
+          </div>
+          <a
+            href="/book-now"
+            class="mt-5 inline-block px-7 py-2 rounded bg-[#4a80a8] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3a698c] transition"
+          >
+            Book Now
+          </a>
+        </div>
+
+        <!-- 3 Session Format Cards: 1. In-Person | 2. Virtual | 3. Phone -->
+        <div class="mt-10 grid md:grid-cols-3 gap-6">
+          <!-- In-Person -->
+          <div class="bg-[#dce4df]/90 backdrop-blur-xs rounded-lg p-5 border border-[#b9c9c0] flex flex-col justify-between text-center shadow-xs">
+            <div>
+              <div class="border border-[#a8bab0] rounded p-3 mb-4 h-36 flex items-center justify-center">
+                <img
+                  src="/images/icons/in-person-session.png"
+                  alt="In-Person Therapy Session"
+                  class="max-h-28 w-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <div class="border border-[#a8bab0] rounded p-3">
+                <h3 class="text-sm font-bold text-[#145359]">In-Person Therapy Session</h3>
+                <p class="mt-2 text-xs text-[#2b3a3a] leading-relaxed">
+                  Traditional, face-to-face sessions conducted in a private, confidential office setting.
+                </p>
+                <ul class="mt-3 text-xs text-left text-[#2b3a3a] space-y-2 list-disc pl-4 leading-relaxed">
+                  <li><strong>The Benefit:</strong> Direct human connection. Being in a dedicated therapeutic space allows for a full range of non-verbal communication and provides you with the opportunity to share your experiences freely in a private setting.</li>
+                  <li><strong>Best For:</strong> Individuals seeking a grounded, tactile experience away from the distractions of home or work.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-5">
+              <p class="text-base font-bold text-[#145359]">$185</p>
+              <a
+                href="/book-now"
+                class="mt-2.5 inline-block px-7 py-2 rounded bg-[#4a80a8] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3a698c] transition"
+              >
+                Book Now
+              </a>
+            </div>
+          </div>
+
+          <!-- Virtual -->
+          <div class="bg-[#dce4df]/90 backdrop-blur-xs rounded-lg p-5 border border-[#b9c9c0] flex flex-col justify-between text-center shadow-xs">
+            <div>
+              <div class="border border-[#a8bab0] rounded p-3 mb-4 h-36 flex items-center justify-center">
+                <img
+                  src="/images/icons/virtual-session.png"
+                  alt="Virtual Therapy Session"
+                  class="max-h-28 w-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <div class="border border-[#a8bab0] rounded p-3">
+                <h3 class="text-sm font-bold text-[#145359]">Virtual Therapy Session</h3>
+                <p class="mt-2 text-xs text-[#2b3a3a] leading-relaxed">
+                  Secure, encrypted high-definition video conferencing that brings the clinic to you.
+                </p>
+                <ul class="mt-3 text-xs text-left text-[#2b3a3a] space-y-2 list-disc pl-4 leading-relaxed">
+                  <li><strong>The Benefit:</strong> Flexibility without sacrificing the visual connection. This format is highly effective for maintaining consistency in treatment, regardless of your location or schedule constraints.</li>
+                  <li><strong>Best For:</strong> Busy professionals, parents, or those who feel most comfortable opening up within the safety of their own environment.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-5">
+              <p class="text-base font-bold text-[#145359]">$185</p>
+              <a
+                href="/book-now"
+                class="mt-2.5 inline-block px-7 py-2 rounded bg-[#4a80a8] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3a698c] transition"
+              >
+                Book Now
+              </a>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="bg-[#dce4df]/90 backdrop-blur-xs rounded-lg p-5 border border-[#b9c9c0] flex flex-col justify-between text-center shadow-xs">
+            <div>
+             <div class="border border-[#a8bab0] rounded p-3 mb-4 h-36 flex items-center justify-center overflow-hidden">
+                <img
+                  src="/images/icons/phone-session.jpg"
+                  alt="Phone Therapy Session"
+                  class="max-h-32 w-auto object-contain mix-blend-multiply brightness-110 contrast-125"
+                 style="transform: translateY(10px) scale(1.15);"
+                />
+              </div>
+              <div class="border border-[#a8bab0] rounded p-3">
+                <h3 class="text-sm font-bold text-[#145359]">Phone Therapy Session</h3>
+                <p class="mt-2 text-xs text-[#2b3a3a] leading-relaxed">
+                  Focused, audio-only sessions conducted via a secure line.
+                </p>
+                <ul class="mt-3 text-xs text-left text-[#2b3a3a] space-y-2 list-disc pl-4 leading-relaxed">
+                  <li><strong>The Benefit:</strong> By removing the visual element, many clients find they can speak more candidly and focus more deeply on their internal thoughts. It also eliminates "screen fatigue."</li>
+                  <li><strong>Best For:</strong> Clients who prefer the anonymity of voice or those with limited internet bandwidth who still require high-quality clinical support.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-5">
+              <p class="text-base font-bold text-[#145359]">$185</p>
+              <a
+                href="/book-now"
+                class="mt-2.5 inline-block px-7 py-2 rounded bg-[#4a80a8] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3a698c] transition"
+              >
+                Book Now
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Direct Billing Summary Banner -->
+        <div class="mt-8 bg-white/90 backdrop-blur-xs rounded-xl p-6 sm:p-7 border border-[#b9c9c0] shadow-xs text-center">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#145359]">
+            Extended Health Insurance &amp; Direct Billing
+          </p>
+          <p class="mt-2 text-xs sm:text-sm text-[#2b3a3a] max-w-2xl mx-auto leading-relaxed">
+            Direct billing is available through <strong>Sun Life</strong> and <strong>TELUS Health eClaims</strong>—including <strong>Canada Life (PSHCP)</strong>, <strong>Manulife</strong>, <strong>Desjardins</strong>, <strong>iA Financial</strong>, and more. Official CRPO receipts are provided for all other plans, and psychotherapy is HST-exempt.
+          </p>
+          <a
+            href="/rates-and-insurance"
+            class="mt-4 inline-block text-xs font-bold text-[#145359] hover:text-[#4a80a8] underline underline-offset-4 transition"
+          >
+            View Full Rates &amp; Direct Billing Details &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GET IN TOUCH SECTION -->
+    <section id="contact" class="py-16 pb-24 px-6">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#145359] text-center">Get in Touch</h2>
+
+        <div class="mt-8 grid sm:grid-cols-2 gap-8 items-center">
+          <div class="text-center sm:text-left text-sm space-y-1.5">
+            <p class="font-bold text-base text-[#1a2b2b]">Pearson Psychotherapy Clinic</p>
+            <p><a href="tel:6136985115" class="hover:underline">613-698-5115</a></p>
+            <p>
+              <a href="mailto:kristinapearson.counselling@gmail.com" class="hover:underline">
+                kristinapearson.counselling@gmail.com
+              </a>
+            </p>
+            <p class="pt-2">Located in <strong>Findlay Creek</strong></p>
+            <p>201-2609 Fenton Rd</p>
+            <p>K1T 3T8</p>
+            <p>Ottawa, ON</p>
+          </div>
+
+          <div class="rounded-lg overflow-hidden shadow-sm border border-gray-200 h-52 bg-white">
+            <iframe
+              title="Pearson Psychotherapy Clinic Location in Findlay Creek, Ottawa"
+              src="https://www.google.com/maps?q=2609+Fenton+Rd,+Ottawa,+ON+K1T+3T8&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Contact Form Card -->
+        <div class="mt-10 max-w-md mx-auto bg-white/95 rounded-xl p-6 sm:p-8 shadow-sm border border-gray-200/80">
+          <h3 class="text-xl font-bold italic text-[#145359] text-center">Get in touch</h3>
+          <form id="home-contact-form" action="https://api.web3forms.com/submit" method="POST" class="mt-5 space-y-4 text-xs">
+            <input type="hidden" name="access_key" value="7e1f45b7-2bef-4969-a9c5-cfd066388c3b" />
+            <input type="hidden" name="subject" value="New Contact Inquiry — Pearson Psychotherapy Clinic" />
+            <input type="hidden" name="from_name" value="Pearson Psychotherapy Website" />
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="home_first_name" class="block text-gray-600 mb-1">First name *</label>
+                <input id="home_first_name" name="first_name" type="text" required class="w-full rounded bg-[#dbe1e6] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#145359]" />
+              </div>
+              <div>
+                <label for="home_last_name" class="block text-gray-600 mb-1">Last name</label>
+                <input id="home_last_name" name="last_name" type="text" class="w-full rounded bg-[#dbe1e6] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#145359]" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="home_email" class="block text-gray-600 mb-1">Email *</label>
+                <input id="home_email" name="email" type="email" required class="w-full rounded bg-[#dbe1e6] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#145359]" />
+              </div>
+              <div>
+                <label for="home_phone" class="block text-gray-600 mb-1">Phone</label>
+                <input id="home_phone" name="phone" type="tel" class="w-full rounded bg-[#dbe1e6] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#145359]" />
+              </div>
+            </div>
+            <div>
+              <label for="home_message" class="block text-gray-600 mb-1">Please let us know how we can help</label>
+              <textarea id="home_message" name="message" rows="4" class="w-full rounded bg-[#dbe1e6] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#145359]"></textarea>
+            </div>
+            <button
+              type="submit"
+              id="home-submit-btn"
+              class="w-full py-2.5 rounded bg-[#2e6b53] text-white font-semibold hover:bg-[#235440] transition cursor-pointer"
+            >
+              Submit
+            </button>
+            <div id="home-form-status" class="hidden rounded-lg p-3 text-xs font-medium text-center"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const homeForm = document.getElementById('home-contact-form') as HTMLFormElement | null;
+  const homeSubmitBtn = document.getElementById('home-submit-btn') as HTMLButtonElement | null;
+  const homeStatusBox = document.getElementById('home-form-status');
+
+  homeForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!homeSubmitBtn || !homeStatusBox) return;
+
+    const formData = new FormData(homeForm);
+    const accessKey = formData.get('access_key');
+
+    if (accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      homeStatusBox.textContent = 'Form preview mode: Add your free Web3Forms access key in index.astro to enable live email delivery.';
+      homeStatusBox.className = 'rounded-lg p-3 text-xs font-medium text-center bg-amber-50 text-amber-900 border border-amber-200';
+      return;
+    }
+
+    homeSubmitBtn.disabled = true;
+    homeSubmitBtn.textContent = 'Sending...';
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        homeStatusBox.textContent = 'Thank you! Your message has been sent. We will reply within 24 business hours.';
+        homeStatusBox.className = 'rounded-lg p-3 text-xs font-medium text-center bg-[#eef4f2] text-[#145359] border border-[#b9c9c0]';
+        homeForm.reset();
+      } else {
+        throw new Error(result.message || 'Submission failed');
+      }
+    } catch {
+      homeStatusBox.textContent = 'Something went wrong. Please email kristinapearson.counselling@gmail.com or call 613-698-5115 directly.';
+      homeStatusBox.className = 'rounded-lg p-3 text-xs font-medium text-center bg-red-50 text-red-800 border border-red-200';
+    } finally {
+      homeSubmitBtn.disabled = false;
+      homeSubmitBtn.textContent = 'Submit';
+    }
+  });
+</script>
