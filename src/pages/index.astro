@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SessionRatesGrid from '../components/SessionRatesGrid.astro';
 
 const services = [
   {
@@ -9,7 +10,7 @@ const services = [
     icon: '/images/icons/anxiety.png',
   },
   {
-    title: 'Relationship Issues',
+    title: 'Relationship Challenges',
     description: 'Navigate conflict, improve communication, and strengthen connections.',
     href: '/services/relationship-issues',
     icon: '/images/icons/relationship-issues.png',
@@ -50,7 +51,7 @@ const jsonLd = {
       url: 'https://pearsonpsychotherapyclinic.ca/',
       image: 'https://pearsonpsychotherapyclinic.ca/images/logo.jpg',
       description:
-        'Registered Psychotherapy & Counselling for teens and adults in Findlay Creek, Ottawa South, and online across Ontario. Specializing in Anxiety, Relationship Issues, Anger Management, Depression, Self-Esteem, and Trauma.',
+        'Registered Psychotherapy & Counselling for teens and adults in Findlay Creek, Ottawa South, and online across Ontario. Specializing in Anxiety, Relationship Challenges, Anger Management, Depression, Self-Esteem, and Trauma.',
       telephone: '+1-613-698-5115',
       email: 'kristinapearson.counselling@gmail.com',
       priceRange: '$185',
@@ -96,7 +97,7 @@ const jsonLd = {
         Registered Psychotherapy &amp; Counselling in Ottawa (Findlay Creek)
       </h1>
       <p class="mt-5 text-sm sm:text-base text-[#1f2d2e] font-medium max-w-xl mx-auto leading-relaxed">
-        Specializing in Anxiety, Relationship Issues and Trauma. Conveniently located for clients in Findlay Creek, Greely, and Ottawa South.
+        Specializing in Anxiety, Relationship Challenges and Trauma. Conveniently located for clients in Findlay Creek, Greely, and Ottawa South.
       </p>
       <div class="mt-8">
         <a
@@ -195,6 +196,10 @@ const jsonLd = {
               <p class="mt-2.5 text-xs text-[#2b3a3a] leading-relaxed max-w-[200px]">
                 {service.description}
               </p>
+              <span class="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#145359] group-hover:text-[#4a80a8] transition">
+                Learn more
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+              </span>
             </a>
           ))}
         </div>
@@ -204,130 +209,8 @@ const jsonLd = {
     <!-- RATES & SESSION TYPES SECTION (In-Person -> Virtual -> Phone) -->
     <section id="rates" class="py-16 px-6">
       <div class="max-w-5xl mx-auto">
-        <!-- Free Consultation Card -->
-        <div class="max-w-xs mx-auto bg-[#dce4df]/90 md:backdrop-blur-xs rounded-lg p-5 border border-[#b9c9c0] text-center shadow-xs">
-          <div class="border border-[#a8bab0] rounded p-4 mb-4 flex items-center justify-center">
-            <img
-              src="/images/icons/consultation.png"
-              alt="Free 15 Minute Consultation Call"
-              class="h-24 w-auto object-contain mix-blend-multiply"
-            />
-          </div>
-          <div class="border border-[#a8bab0] rounded p-3">
-            <h3 class="text-sm font-bold text-[#145359]">
-              FREE 15 Minute Consultation Call
-            </h3>
-            <p class="mt-2 text-xs text-[#2b3a3a] leading-relaxed">
-              Feeling unsure if therapy is right for you? A consultation call offers you the opportunity to assess whether Pearson Psychotherapy Clinic's approach and style align with your needs. Let's get in touch!
-            </p>
-          </div>
-          <a
-            href="/book-now"
-            class="mt-5 inline-block px-7 py-2 rounded bg-[#4a80a8] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3a698c] transition"
-          >
-            Book Now
-          </a>
-        </div>
+        <SessionRatesGrid />
 
-        <!-- 3 Session Format Cards: 1. In-Person | 2. Virtual | 3. Phone -->
-        <div class="mt-10 grid md:grid-cols-3 gap-6">
-          <!-- In-Person -->
-          <div class="bg-[#dce4df]/90 md:backdrop-blur-xs rounded-lg p-5 border border-[#b9c9c0] flex flex-col justify-between text-center shadow-xs">
-            <div>
-              <div class="border border-[#a8bab0] rounded p-3 mb-4 h-36 flex items-center justify-center">
-                <img
-                  src="/images/icons/in-person-session.png"
-                  alt="In-Person Therapy Session"
-                  class="max-h-28 w-auto object-contain mix-blend-multiply"
-                />
-              </div>
-              <div class="border border-[#a8bab0] rounded p-3">
-                <h3 class="text-sm font-bold text-[#145359]">In-Person Therapy Session</h3>
-                <p class="mt-2 text-xs text-[#2b3a3a] leading-relaxed">
-                  Traditional, face-to-face sessions conducted in a private, confidential office setting.
-                </p>
-                <ul class="mt-3 text-xs text-left text-[#2b3a3a] space-y-2 list-disc pl-4 leading-relaxed">
-                  <li><strong>The Benefit:</strong> Direct human connection. Being in a dedicated therapeutic space allows for a full range of non-verbal communication and provides you with the opportunity to share your experiences freely in a private setting.</li>
-                  <li><strong>Best For:</strong> Individuals seeking a grounded, tactile experience away from the distractions of home or work.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="mt-5">
-              <p class="text-base font-bold text-[#145359]">$185</p>
-              <a
-                href="/book-now"
-                class="mt-2.5 inline-block px-7 py-2 rounded bg-[#4a80a8] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3a698c] transition"
-              >
-                Book Now
-              </a>
-            </div>
-          </div>
-
-          <!-- Virtual -->
-          <div class="bg-[#dce4df]/90 md:backdrop-blur-xs rounded-lg p-5 border border-[#b9c9c0] flex flex-col justify-between text-center shadow-xs">
-            <div>
-              <div class="border border-[#a8bab0] rounded p-3 mb-4 h-36 flex items-center justify-center">
-                <img
-                  src="/images/icons/virtual-session.png"
-                  alt="Virtual Therapy Session"
-                  class="max-h-28 w-auto object-contain mix-blend-multiply"
-                />
-              </div>
-              <div class="border border-[#a8bab0] rounded p-3">
-                <h3 class="text-sm font-bold text-[#145359]">Virtual Therapy Session</h3>
-                <p class="mt-2 text-xs text-[#2b3a3a] leading-relaxed">
-                  Secure, encrypted high-definition video conferencing that brings the clinic to you.
-                </p>
-                <ul class="mt-3 text-xs text-left text-[#2b3a3a] space-y-2 list-disc pl-4 leading-relaxed">
-                  <li><strong>The Benefit:</strong> Flexibility without sacrificing the visual connection. This format is highly effective for maintaining consistency in treatment, regardless of your location or schedule constraints.</li>
-                  <li><strong>Best For:</strong> Busy professionals, parents, or those who feel most comfortable opening up within the safety of their own environment.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="mt-5">
-              <p class="text-base font-bold text-[#145359]">$185</p>
-              <a
-                href="/book-now"
-                class="mt-2.5 inline-block px-7 py-2 rounded bg-[#4a80a8] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3a698c] transition"
-              >
-                Book Now
-              </a>
-            </div>
-          </div>
-
-          <!-- Phone -->
-          <div class="bg-[#dce4df]/90 md:backdrop-blur-xs rounded-lg p-5 border border-[#b9c9c0] flex flex-col justify-between text-center shadow-xs">
-            <div>
-             <div class="border border-[#a8bab0] rounded p-3 mb-4 h-36 flex items-center justify-center overflow-hidden">
-                <img
-                  src="/images/icons/phone-session.jpg"
-                  alt="Phone Therapy Session"
-                  class="max-h-32 w-auto object-contain mix-blend-multiply brightness-110 contrast-125"
-                 style="transform: translateY(10px) scale(1.15);"
-                />
-              </div>
-              <div class="border border-[#a8bab0] rounded p-3">
-                <h3 class="text-sm font-bold text-[#145359]">Phone Therapy Session</h3>
-                <p class="mt-2 text-xs text-[#2b3a3a] leading-relaxed">
-                  Focused, audio-only sessions conducted via a secure line.
-                </p>
-                <ul class="mt-3 text-xs text-left text-[#2b3a3a] space-y-2 list-disc pl-4 leading-relaxed">
-                  <li><strong>The Benefit:</strong> By removing the visual element, many clients find they can speak more candidly and focus more deeply on their internal thoughts. It also eliminates "screen fatigue."</li>
-                  <li><strong>Best For:</strong> Clients who prefer the anonymity of voice or those with limited internet bandwidth who still require high-quality clinical support.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="mt-5">
-              <p class="text-base font-bold text-[#145359]">$185</p>
-              <a
-                href="/book-now"
-                class="mt-2.5 inline-block px-7 py-2 rounded bg-[#4a80a8] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3a698c] transition"
-              >
-                Book Now
-              </a>
-            </div>
-          </div>
-        </div>
         <!-- Direct Billing Summary Banner -->
         <div class="mt-8 bg-white/90 md:backdrop-blur-xs rounded-xl p-6 sm:p-7 border border-[#b9c9c0] shadow-xs text-center">
           <p class="text-xs font-bold uppercase tracking-wider text-[#145359]">

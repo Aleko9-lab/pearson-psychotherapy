@@ -8,14 +8,14 @@ interface Props {
 
 const {
   title,
-  description = 'Registered Psychotherapy & Counselling in Ottawa (Findlay Creek) and online across Ontario. Specializing in Anxiety, Relationship Issues, and Trauma.',
+  description = 'Registered Psychotherapy & Counselling in Ottawa (Findlay Creek) and online across Ontario. Specializing in Anxiety, Relationship Challenges, and Trauma.',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, 'https://pearsonpsychotherapyclinic.ca');
 
 const services = [
   { name: 'Anxiety', href: '/services/anxiety' },
-  { name: 'Relationship Issues', href: '/services/relationship-issues' },
+  { name: 'Relationship Challenges', href: '/services/relationship-issues' },
   { name: 'Self-Esteem Issues', href: '/services/self-esteem' },
   { name: 'Depression', href: '/services/depression' },
   { name: 'Anger Management', href: '/services/anger-management' },
@@ -63,11 +63,11 @@ const services = [
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#2b3a3a]">
-          <a href="/#about" class="hover:text-[#165359] transition">About Therapist</a>
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-[#2b3a3a]">
+          <a href="/#about" class="whitespace-nowrap hover:text-[#165359] transition">About Therapist</a>
 
           <div class="relative group py-2">
-            <a href="/#services" class="hover:text-[#165359] transition inline-flex items-center gap-1">
+            <a href="/#services" class="whitespace-nowrap hover:text-[#165359] transition inline-flex items-center gap-1">
               Services
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -87,12 +87,12 @@ const services = [
             </div>
           </div>
 
-          <a href="/rates-and-insurance" class="hover:text-[#165359] transition">Rates &amp; Insurance</a>
-          <a href="/#contact" class="hover:text-[#165359] transition">Contact</a>
-          <a href="/faq" class="hover:text-[#165359] transition">FAQ</a>
+          <a href="/rates-and-insurance" class="whitespace-nowrap hover:text-[#165359] transition">Rates &amp; Insurance</a>
+          <a href="/#contact" class="whitespace-nowrap hover:text-[#165359] transition">Contact</a>
+          <a href="/faq" class="whitespace-nowrap hover:text-[#165359] transition">FAQ</a>
           <a
             href="/book-now"
-            class="px-4 py-2 rounded bg-[#4a80a8] text-white text-xs font-bold tracking-wider uppercase hover:bg-[#3a698c] transition"
+            class="whitespace-nowrap shrink-0 px-4 py-2 rounded bg-[#4a80a8] text-white text-xs font-bold tracking-wider uppercase hover:bg-[#3a698c] transition"
           >
             Book Now
           </a>
@@ -101,7 +101,7 @@ const services = [
         <!-- Mobile Menu Button -->
         <button
           id="mobile-menu-btn"
-          class="md:hidden p-2 rounded text-[#1f3b44] hover:bg-gray-100"
+          class="lg:hidden p-2 rounded text-[#1f3b44] hover:bg-gray-100"
           aria-label="Toggle Menu"
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -111,7 +111,7 @@ const services = [
       </div>
 
       <!-- Mobile Dropdown Menu -->
-      <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3 text-sm">
+      <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3 text-sm">
         <a href="/#about" class="block py-1 hover:text-[#165359]">About Therapist</a>
         <div class="space-y-1">
           <a href="/#services" class="block py-1 font-semibold text-[#165359]">Services</a>
@@ -123,7 +123,7 @@ const services = [
             ))}
           </div>
         </div>
-        <a href="/rates-and-insurance" class="block py-1 hover:text-[#165359]">Rates & Insurance</a>
+        <a href="/rates-and-insurance" class="block py-1 hover:text-[#165359]">Rates &amp; Insurance</a>
         <a href="/#contact" class="block py-1 hover:text-[#165359]">Contact</a>
         <a href="/faq" class="block py-1 hover:text-[#165359]">FAQ</a>
         <a
