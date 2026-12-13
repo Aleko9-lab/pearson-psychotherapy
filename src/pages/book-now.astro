@@ -163,8 +163,8 @@ const jsonLd = {
                 <input id="email" type="email" name="email" required class="form-input" />
               </div>
               <div>
-                <label for="phone" class="form-label">Phone *</label>
-                <input id="phone" type="tel" name="phone" required placeholder="(613) 555-0199" class="form-input" />
+                <label for="phone" class="form-label">Phone (optional)</label>
+                <input id="phone" type="tel" name="phone" placeholder="(613) 555-0199" class="form-input" />
               </div>
             </div>
 
@@ -194,7 +194,7 @@ const jsonLd = {
             </div>
 
             <div>
-              <label for="message" class="form-label">How can we help?</label>
+              <label for="message" class="form-label">How can I help?</label>
               <textarea
                 id="message"
                 name="message"
@@ -202,10 +202,11 @@ const jsonLd = {
                 placeholder="Share a brief overview of what you're looking for and your general availability (daytime or evening)."
                 class="form-input"
               ></textarea>
-              <p class="mt-1.5 text-[11px] text-[#526060] leading-relaxed">
-                For your privacy, please avoid including sensitive personal health details in this initial message—we will discuss specifics confidentially during your call.
-              </p>
             </div>
+
+            <p class="text-[11px] text-[#526060] leading-relaxed bg-[#f6f9f8] border border-[#dce4df] rounded-lg px-3 py-2">
+              For your privacy, please avoid including sensitive personal health details in this initial message—I will discuss specifics confidentially during your call. Web forms and email are not guaranteed to be confidential.
+            </p>
 
             <button type="submit" id="submit-btn" class="submit-btn">
               Send Consultation Request
