@@ -349,15 +349,23 @@ const jsonLd = {
                 <input id="home_last_name" name="last_name" type="text" class="w-full rounded bg-[#dbe1e6] px-3 py-2.5 sm:py-2 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#145359]" />
               </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="home_email" class="block text-gray-600 mb-1">Email *</label>
-                <input id="home_email" name="email" type="email" required class="w-full rounded bg-[#dbe1e6] px-3 py-2.5 sm:py-2 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#145359]" />
+            <div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="home_email" class="block text-gray-600 mb-1">Email</label>
+                  <input id="home_email" name="email" type="email" class="w-full rounded bg-[#dbe1e6] px-3 py-2.5 sm:py-2 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#145359]" />
+                </div>
+                <div>
+                  <label for="home_phone" class="block text-gray-600 mb-1">Phone</label>
+                  <input id="home_phone" name="phone" type="tel" class="w-full rounded bg-[#dbe1e6] px-3 py-2.5 sm:py-2 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#145359]" />
+                </div>
               </div>
-              <div>
-                <label for="home_phone" class="block text-gray-600 mb-1">Phone</label>
-                <input id="home_phone" name="phone" type="tel" class="w-full rounded bg-[#dbe1e6] px-3 py-2.5 sm:py-2 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#145359]" />
-              </div>
+              <p class="mt-1.5 text-[11px] text-[#526060] leading-relaxed">
+                Please provide at least an email address or a phone number so I can reach you.
+              </p>
+              <p id="home-contact-error" role="alert" class="hidden mt-1.5 text-xs font-medium text-red-700">
+                Please enter either an email address or a phone number.
+              </p>
             </div>
             <div>
               <label for="home_message" class="block text-gray-600 mb-1">How can I help?</label>
@@ -385,12 +393,48 @@ const jsonLd = {
   const homeForm = document.getElementById('home-contact-form') as HTMLFormElement | null;
   const homeSubmitBtn = document.getElementById('home-submit-btn') as HTMLButtonElement | null;
   const homeStatusBox = document.getElementById('home-form-status');
+  const homeEmailInput = document.getElementById('home_email') as HTMLInputElement | null;
+  const homePhoneInput = document.getElementById('home_phone') as HTMLInputElement | null;
+  const homeContactError = document.getElementById('home-contact-error');
+
+  const clearHomeContactError = () => {
+    homeContactError?.classList.add('hidden');
+    homeEmailInput?.removeAttribute('aria-invalid');
+    homePhoneInput?.removeAttribute('aria-invalid');
+  };
+
+  homeEmailInput?.addEventListener('input', clearHomeContactError);
+  homePhoneInput?.addEventListener('input', clearHomeContactError);
 
   homeForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!homeSubmitBtn || !homeStatusBox) return;
 
+    const emailVal = homeEmailInput?.value.trim() ?? '';
+    const phoneVal = homePhoneInput?.value.trim() ?? '';
+
+    if (!emailVal && !phoneVal) {
+      homeContactError?.classList.remove('hidden');
+      homeEmailInput?.setAttribute('aria-invalid', 'true');
+      homePhoneInput?.setAttribute('aria-invalid', 'true');
+      homeEmailInput?.focus();
+      return;
+    }
+
+    clearHomeContactError();
+
     const formData = new FormData(homeForm);
+    if (emailVal) {
+      formData.set('email', emailVal);
+    } else {
+      formData.delete('email');
+    }
+    if (phoneVal) {
+      formData.set('phone', phoneVal);
+    } else {
+      formData.delete('phone');
+    }
+
     const accessKey = formData.get('access_key');
 
     if (accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {

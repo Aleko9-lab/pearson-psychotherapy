@@ -157,15 +157,23 @@ const jsonLd = {
               </div>
             </div>
 
-            <div class="form-row-2">
-              <div>
-                <label for="email" class="form-label">Email *</label>
-                <input id="email" type="email" name="email" required class="form-input" />
+            <div>
+              <div class="form-row-2">
+                <div>
+                  <label for="email" class="form-label">Email</label>
+                  <input id="email" type="email" name="email" class="form-input" />
+                </div>
+                <div>
+                  <label for="phone" class="form-label">Phone</label>
+                  <input id="phone" type="tel" name="phone" placeholder="(613) 555-0199" class="form-input" />
+                </div>
               </div>
-              <div>
-                <label for="phone" class="form-label">Phone (optional)</label>
-                <input id="phone" type="tel" name="phone" placeholder="(613) 555-0199" class="form-input" />
-              </div>
+              <p class="mt-1.5 text-[11px] text-[#526060] leading-relaxed">
+                Please provide at least an email address or a phone number so I can reach you.
+              </p>
+              <p id="booking-contact-error" role="alert" class="hidden mt-1.5 text-xs font-medium text-red-700">
+                Please enter either an email address or a phone number.
+              </p>
             </div>
 
             <div>
@@ -224,12 +232,48 @@ const jsonLd = {
   const form = document.getElementById('booking-form') as HTMLFormElement | null;
   const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
   const statusBox = document.getElementById('form-status');
+  const emailInput = document.getElementById('email') as HTMLInputElement | null;
+  const phoneInput = document.getElementById('phone') as HTMLInputElement | null;
+  const contactError = document.getElementById('booking-contact-error');
+
+  const clearContactError = () => {
+    contactError?.classList.add('hidden');
+    emailInput?.removeAttribute('aria-invalid');
+    phoneInput?.removeAttribute('aria-invalid');
+  };
+
+  emailInput?.addEventListener('input', clearContactError);
+  phoneInput?.addEventListener('input', clearContactError);
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!submitBtn || !statusBox) return;
 
+    const emailVal = emailInput?.value.trim() ?? '';
+    const phoneVal = phoneInput?.value.trim() ?? '';
+
+    if (!emailVal && !phoneVal) {
+      contactError?.classList.remove('hidden');
+      emailInput?.setAttribute('aria-invalid', 'true');
+      phoneInput?.setAttribute('aria-invalid', 'true');
+      emailInput?.focus();
+      return;
+    }
+
+    clearContactError();
+
     const formData = new FormData(form);
+    if (emailVal) {
+      formData.set('email', emailVal);
+    } else {
+      formData.delete('email');
+    }
+    if (phoneVal) {
+      formData.set('phone', phoneVal);
+    } else {
+      formData.delete('phone');
+    }
+
     const accessKey = formData.get('access_key');
 
     if (accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
