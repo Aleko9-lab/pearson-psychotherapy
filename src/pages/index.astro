@@ -81,7 +81,7 @@ const jsonLd = {
 ---
 
 <Layout
-  title="Registered Psychotherapy & Counselling in Ottawa (Findlay Creek) | Pearson Psychotherapy Clinic"
+  title="Findlay Creek Psychotherapy Ottawa | Pearson Clinic"
   description="Compassionate individual psychotherapy for teens and adults in Findlay Creek, Ottawa South, and online across Ontario. Book a free 15-minute consultation."
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
@@ -97,7 +97,7 @@ const jsonLd = {
         Registered Psychotherapy &amp; Counselling in Ottawa (Findlay Creek)
       </h1>
       <p class="mt-5 text-sm sm:text-base text-[#1f2d2e] font-medium max-w-xl mx-auto leading-relaxed">
-        Specializing in Anxiety, Relationship Challenges and Trauma. Conveniently located for clients in Findlay Creek, Greely, and Ottawa South.
+        Specializing in Anxiety, Relationship Challenges, Anger Management, and Trauma. Conveniently located for clients in Findlay Creek, Greely, and Ottawa South.
       </p>
       <div class="mt-8">
         <a
@@ -156,14 +156,45 @@ const jsonLd = {
               </p>
             </div>
             <p>
-              At Pearson Psychotherapy Clinic, I am dedicated to supporting teenagers and adults on their mental health journeys. I believe every person has the capacity to heal and grow, and that therapy provides the guidance and support needed to access that potential. As a team, we work to transform challenges into opportunities for deeper resilience and meaning.
+              At Pearson Psychotherapy Clinic, I am dedicated to supporting teenagers and adults on their mental health journeys. I believe every person has the capacity to heal and grow, and that therapy provides the guidance and support needed to access that potential. Working together, we transform challenges into opportunities for deeper resilience and meaning.
             </p>
             <p>
-              My specialties include helping those who struggle with anger, emotional reactivity, conflict, or harmful relationship patterns. I teach clients how to build emotional regulation, understand the roots of their behavior, and create healthier ways of connecting. I value working with individuals who want to break old cycles, show up differently in relationships, and make meaningful change in how they treat themselves and the people they care about.
+              My specialties include helping individuals navigating anxiety, relationship challenges, anger management, and trauma—including emotional reactivity, conflict, or harmful relationship patterns. I teach clients how to build emotional regulation, understand the roots of their behaviour, and create healthier ways of connecting. I value working with individuals who want to break old cycles, show up differently in relationships, and make meaningful change in how they treat themselves and the people they care about.
             </p>
             <p>
               Using a person-centered approach and evidence-based care, I provide you with strategies and perspectives to help you flourish. Let's get connected.
             </p>
+            <div class="pt-4 border-t border-[#b9c9c0]">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[#145359] mb-3">
+                Therapeutic Approaches
+              </p>
+              <ul class="space-y-2.5">
+                <li class="bg-white/65 border border-[#c5d4cc] rounded-lg px-4 py-3 text-left">
+                  <p class="text-sm font-bold text-[#145359]">
+                    Acceptance &amp; Commitment Therapy (ACT)
+                  </p>
+                  <p class="text-xs text-[#2b3a3a]/85 mt-0.5 leading-relaxed">
+                    Build psychological flexibility and take meaningful action guided by your values.
+                  </p>
+                </li>
+                <li class="bg-white/65 border border-[#c5d4cc] rounded-lg px-4 py-3 text-left">
+                  <p class="text-sm font-bold text-[#145359]">
+                    Cognitive Behavioural Therapy (CBT)
+                  </p>
+                  <p class="text-xs text-[#2b3a3a]/85 mt-0.5 leading-relaxed">
+                    Practical, structured tools to recognize and shift unhelpful thought and behaviour patterns.
+                  </p>
+                </li>
+                <li class="bg-white/65 border border-[#c5d4cc] rounded-lg px-4 py-3 text-left">
+                  <p class="text-sm font-bold text-[#145359]">
+                    Client-Centered Therapy
+                  </p>
+                  <p class="text-xs text-[#2b3a3a]/85 mt-0.5 leading-relaxed">
+                    Collaborative, non-judgmental care tailored to your pace, goals, and lived experience.
+                  </p>
+                </li>
+              </ul>
+            </div>
           </div>
           <a
             href="/book-now"
@@ -244,9 +275,7 @@ const jsonLd = {
               </a>
             </p>
             <p class="pt-2">Located in <strong>Findlay Creek</strong></p>
-            <p>201-2609 Fenton Rd</p>
-            <p>K1T 3T8</p>
-            <p>Ottawa, ON</p>
+            <p>201-2609 Fenton Rd, Ottawa, ON K1T 3T8</p>
           </div>
 
           <div class="rounded-lg overflow-hidden shadow-sm border border-gray-200 h-52 bg-white">
@@ -262,7 +291,7 @@ const jsonLd = {
 
         <!-- Contact Form Card -->
         <div class="mt-10 max-w-md mx-auto bg-white/95 rounded-xl p-6 sm:p-8 shadow-sm border border-gray-200/80">
-          <h3 class="text-xl font-bold italic text-[#145359] text-center">Get in touch</h3>
+          <h3 class="text-xl font-bold italic text-[#145359] text-center">Send a Message</h3>
           <form id="home-contact-form" action="https://api.web3forms.com/submit" method="POST" class="mt-5 space-y-4 text-xs">
             <input type="hidden" name="access_key" value="7e1f45b7-2bef-4969-a9c5-cfd066388c3b" />
             <input type="hidden" name="subject" value="New Contact Inquiry — Pearson Psychotherapy Clinic" />
@@ -290,9 +319,12 @@ const jsonLd = {
               </div>
             </div>
             <div>
-              <label for="home_message" class="block text-gray-600 mb-1">Please let us know how we can help</label>
+              <label for="home_message" class="block text-gray-600 mb-1">How can I help?</label>
               <textarea id="home_message" name="message" rows="4" class="w-full rounded bg-[#dbe1e6] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#145359]"></textarea>
             </div>
+            <p class="text-[11px] text-[#526060] leading-relaxed bg-[#f6f9f8] border border-[#dce4df] rounded-lg px-3 py-2">
+              For your privacy, please do not include sensitive personal health information or urgent crisis details in this form. Web forms and email are not guaranteed to be confidential.
+            </p>
             <button
               type="submit"
               id="home-submit-btn"

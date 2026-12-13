@@ -139,11 +139,73 @@ const services = [
       <slot />
     </main>
 
-    <footer class="bg-[#1b3a44] text-white/85 py-8 px-6 text-center text-xs">
-      <div class="max-w-5xl mx-auto space-y-2">
-        <p class="font-semibold text-white">Pearson Psychotherapy Clinic</p>
-        <p>201-2609 Fenton Rd, Ottawa, ON K1T 3T8 (Findlay Creek) &bull; Virtual Therapy Across Ontario</p>
-        <p class="text-white/60 pt-2">&copy; {new Date().getFullYear()} Pearson Psychotherapy Clinic. All rights reserved.</p>
+    <footer class="bg-[#1b3a44] text-white/85 pt-12 pb-8 px-6 text-xs">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid gap-8 md:grid-cols-12 pb-8 border-b border-white/15 text-center md:text-left">
+          <!-- Clinic Overview & CRPO -->
+          <div class="md:col-span-5 space-y-2.5">
+            <p class="text-sm font-bold text-white">Pearson Psychotherapy Clinic</p>
+            <p class="text-white/80 leading-relaxed max-w-sm mx-auto md:mx-0">
+              Individual psychotherapy for teens and adults in Findlay Creek (Ottawa South) and virtually across Ontario.
+            </p>
+            <p class="pt-1 text-white/80">
+              CRPO Registration #11115 &mdash;{' '}
+              <a
+                href="https://crpo.ca/find-a-registered-psychotherapist/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[#dce4df] underline underline-offset-2 hover:text-white transition"
+              >
+                Verify on CRPO Public Register
+              </a>
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="md:col-span-3">
+            <p class="font-bold uppercase tracking-wider text-white/95 mb-3">Quick Links</p>
+            <nav aria-label="Footer navigation" class="grid grid-cols-2 md:grid-cols-1 gap-y-2 gap-x-4 max-w-xs mx-auto md:mx-0">
+              <a href="/#about" class="text-white/80 hover:text-white transition">About</a>
+              <a href="/#services" class="text-white/80 hover:text-white transition">Services</a>
+              <a href="/rates-and-insurance" class="text-white/80 hover:text-white transition">Rates &amp; Insurance</a>
+              <a href="/faq" class="text-white/80 hover:text-white transition">FAQ</a>
+              <a href="/book-now" class="text-white/80 hover:text-white transition">Book Now</a>
+              <a href="/privacy-policy" class="text-white/80 hover:text-white transition">Privacy Policy</a>
+            </nav>
+          </div>
+
+          <!-- Contact & Location -->
+          <div class="md:col-span-4 space-y-2">
+            <p class="font-bold uppercase tracking-wider text-white/95 mb-3">Contact &amp; Location</p>
+            <p>201-2609 Fenton Rd, Ottawa, ON K1T 3T8 (Findlay Creek)</p>
+            <p class="text-white/75">In-Person, Virtual &amp; Phone Therapy Across Ontario</p>
+            <p class="pt-1">
+              <a href="tel:6136985115" class="text-white font-semibold hover:underline">
+                613-698-5115
+              </a>
+            </p>
+            <p>
+              <a
+                href="mailto:kristinapearson.counselling@gmail.com"
+                class="text-white/80 hover:text-white hover:underline break-words"
+              >
+                kristinapearson.counselling@gmail.com
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Crisis Disclaimer -->
+        <div class="mt-6 rounded-lg bg-white/8 border border-white/15 px-4 py-3 text-center">
+          <p class="text-[11px] sm:text-xs text-white/85 leading-relaxed">
+            <strong class="text-white">Crisis Notice:</strong> Pearson Psychotherapy Clinic does not provide emergency or crisis services. If you are in crisis or experiencing a mental health emergency, please call or text <strong class="text-white">988</strong> (Suicide Crisis Helpline), call <strong class="text-white">911</strong>, or go to your nearest emergency department.
+          </p>
+        </div>
+
+        <!-- Copyright -->
+        <p class="text-white/60 text-center pt-6">
+          &copy; {new Date().getFullYear()} Pearson Psychotherapy Clinic. All rights reserved.
+        </p>
       </div>
     </footer>
 
