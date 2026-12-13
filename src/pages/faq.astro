@@ -235,6 +235,16 @@ const jsonLd = {
         <p class="mt-4 text-sm sm:text-base text-[#2b3a3a]/85 leading-relaxed">
           Clear, straightforward answers about starting therapy, session rates, Ontario insurance coverage, and confidentiality.
         </p>
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm">
+          <span class="font-bold text-[#145359]">Have a specific question?</span>
+          <a
+            href="#ask-a-question"
+            class="inline-flex items-center gap-1 bg-[#1b3c70] hover:bg-[#142d56] text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-xs transition"
+          >
+            <span>Ask me directly</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
       </header>
 
       <!-- Editorial Split-Column FAQ Sections -->
@@ -285,26 +295,112 @@ const jsonLd = {
           </section>
         ))}
 
+        <!-- Still Have a Question? Form Section -->
+        <section id="ask-a-question" class="scroll-mt-24 w-full max-w-2xl mx-auto bg-white/95 border border-[#dce4df] rounded-2xl p-6 sm:p-9 shadow-sm">
+          <div class="text-center">
+            <h2 class="text-2xl font-bold text-[#145359]">
+              Still Have a Question?
+            </h2>
+            <p class="mt-2 text-sm text-[#2b3a3a]/85 max-w-lg mx-auto leading-relaxed">
+              Didn’t find what you were looking for? Send me a quick message below and I’ll get back to you within 24 business hours.
+            </p>
+          </div>
+
+          <form id="faq-question-form" action="https://api.web3forms.com/submit" method="POST" class="mt-6 space-y-4 text-xs sm:text-sm">
+            <input type="hidden" name="access_key" value="7e1f45b7-2bef-4969-a9c5-cfd066388c3b" />
+            <input type="hidden" name="subject" value="New FAQ Question — Pearson Psychotherapy Clinic" />
+            <input type="hidden" name="from_name" value="Pearson Psychotherapy Website" />
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
+            <div>
+              <label for="faq_name" class="block text-xs font-semibold text-[#2b3a3a] mb-1.5">Name *</label>
+              <input
+                id="faq_name"
+                type="text"
+                name="name"
+                required
+                class="w-full rounded-lg bg-[#eef2f5] border border-[#d5dfe5] px-3.5 py-2.5 text-base sm:text-sm text-[#1a2b2b] focus:outline-none focus:bg-white focus:border-[#145359] focus:ring-2 focus:ring-[#145359]/15 transition"
+              />
+            </div>
+
+            <div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="faq_email" class="block text-xs font-semibold text-[#2b3a3a] mb-1.5">Email</label>
+                  <input
+                    id="faq_email"
+                    type="email"
+                    name="email"
+                    class="w-full rounded-lg bg-[#eef2f5] border border-[#d5dfe5] px-3.5 py-2.5 text-base sm:text-sm text-[#1a2b2b] focus:outline-none focus:bg-white focus:border-[#145359] focus:ring-2 focus:ring-[#145359]/15 transition"
+                  />
+                </div>
+                <div>
+                  <label for="faq_phone" class="block text-xs font-semibold text-[#2b3a3a] mb-1.5">Phone</label>
+                  <input
+                    id="faq_phone"
+                    type="tel"
+                    name="phone"
+                    placeholder="(613) 555-0199"
+                    class="w-full rounded-lg bg-[#eef2f5] border border-[#d5dfe5] px-3.5 py-2.5 text-base sm:text-sm text-[#1a2b2b] focus:outline-none focus:bg-white focus:border-[#145359] focus:ring-2 focus:ring-[#145359]/15 transition"
+                  />
+                </div>
+              </div>
+              <p class="mt-1.5 text-[11px] text-[#526060] leading-relaxed">
+                Please provide at least an email address or a phone number so I can reach you.
+              </p>
+              <p id="faq-contact-error" role="alert" class="hidden mt-1.5 text-xs font-medium text-red-700">
+                Please enter either an email address or a phone number.
+              </p>
+            </div>
+
+            <div>
+              <label for="faq_question" class="block text-xs font-semibold text-[#2b3a3a] mb-1.5">Your Question *</label>
+              <textarea
+                id="faq_question"
+                name="message"
+                rows="4"
+                required
+                placeholder="Ask a general question about starting therapy, sessions, rates, or insurance..."
+                class="w-full rounded-lg bg-[#eef2f5] border border-[#d5dfe5] px-3.5 py-2.5 text-base sm:text-sm text-[#1a2b2b] focus:outline-none focus:bg-white focus:border-[#145359] focus:ring-2 focus:ring-[#145359]/15 transition"
+              ></textarea>
+            </div>
+
+            <p class="text-[11px] text-[#526060] leading-relaxed bg-[#f6f9f8] border border-[#dce4df] rounded-lg px-3 py-2">
+              For your privacy, please avoid including sensitive personal health details in this message—I will respond to general inquiries directly. Web forms and email are not guaranteed to be confidential.
+            </p>
+
+            <button
+              type="submit"
+              id="faq-submit-btn"
+              class="w-full py-3 rounded-lg bg-[#1b3c70] hover:bg-[#142d56] text-white text-sm font-bold tracking-wide transition cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed"
+            >
+              Send Question
+            </button>
+
+            <div id="faq-form-status" class="hidden rounded-lg p-3.5 text-xs sm:text-sm font-medium text-center"></div>
+          </form>
+        </section>
+
         <!-- Bottom CTA -->
-        <section class="mt-6 bg-[#1b3a44] text-white rounded-2xl p-8 sm:p-12 text-center shadow-sm">
+        <section class="bg-[#1b3a44] text-white rounded-2xl p-8 sm:p-12 text-center shadow-sm">
           <h2 class="text-2xl font-bold text-white">
-            Still Have Questions?
+            Ready to Take the Next Step?
           </h2>
           <p class="mt-3 text-sm sm:text-base text-white/85 max-w-xl mx-auto leading-relaxed">
-            If you have additional questions or would like to explore whether psychotherapy is right for you, you’re encouraged to reach out for a free 15-minute consultation.
+            If you’d like to explore whether psychotherapy is right for you, you’re welcome to reach out for a free 15-minute phone consultation.
           </p>
           <div class="mt-7 flex flex-col sm:flex-row flex-wrap justify-center gap-3">
             <a
               href="/book-now"
-              class="w-full sm:w-auto px-8 py-3 rounded bg-[#4a80a8] text-white text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-[#3a698c] transition shadow-xs"
+              class="w-full sm:w-auto px-8 py-3 rounded bg-white text-[#145359] hover:bg-[#f3f7f5] text-xs sm:text-sm font-bold uppercase tracking-wider transition shadow-xs"
             >
               Book a Free Consultation
             </a>
             <a
-              href="/#contact"
+              href="/rates-and-insurance"
               class="w-full sm:w-auto px-7 py-3 rounded bg-white/10 border border-white/25 text-white text-xs sm:text-sm font-semibold hover:bg-white/20 transition"
             >
-              Send Us a Message
+              Rates &amp; Insurance ($185)
             </a>
           </div>
         </section>
@@ -312,6 +408,86 @@ const jsonLd = {
     </div>
   </div>
 </Layout>
+
+<script>
+  const faqForm = document.getElementById('faq-question-form') as HTMLFormElement | null;
+  const faqSubmitBtn = document.getElementById('faq-submit-btn') as HTMLButtonElement | null;
+  const faqStatusBox = document.getElementById('faq-form-status');
+  const faqEmailInput = document.getElementById('faq_email') as HTMLInputElement | null;
+  const faqPhoneInput = document.getElementById('faq_phone') as HTMLInputElement | null;
+  const faqContactError = document.getElementById('faq-contact-error');
+
+  const clearFaqContactError = () => {
+    faqContactError?.classList.add('hidden');
+    faqEmailInput?.removeAttribute('aria-invalid');
+    faqPhoneInput?.removeAttribute('aria-invalid');
+  };
+
+  faqEmailInput?.addEventListener('input', clearFaqContactError);
+  faqPhoneInput?.addEventListener('input', clearFaqContactError);
+
+  faqForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!faqSubmitBtn || !faqStatusBox) return;
+
+    const emailVal = faqEmailInput?.value.trim() ?? '';
+    const phoneVal = faqPhoneInput?.value.trim() ?? '';
+
+    if (!emailVal && !phoneVal) {
+      faqContactError?.classList.remove('hidden');
+      faqEmailInput?.setAttribute('aria-invalid', 'true');
+      faqPhoneInput?.setAttribute('aria-invalid', 'true');
+      faqEmailInput?.focus();
+      return;
+    }
+
+    clearFaqContactError();
+
+    const formData = new FormData(faqForm);
+    if (emailVal) {
+      formData.set('email', emailVal);
+    } else {
+      formData.delete('email');
+    }
+    if (phoneVal) {
+      formData.set('phone', phoneVal);
+    } else {
+      formData.delete('phone');
+    }
+
+    const accessKey = formData.get('access_key');
+    if (accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      faqStatusBox.textContent = 'Form preview mode: Add your Web3Forms access key in faq.astro to enable live email delivery.';
+      faqStatusBox.className = 'rounded-lg p-3.5 text-xs sm:text-sm font-medium text-center bg-amber-50 text-amber-900 border border-amber-200';
+      return;
+    }
+
+    faqSubmitBtn.disabled = true;
+    faqSubmitBtn.textContent = 'Sending...';
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        faqStatusBox.textContent = 'Thank you! Your question has been sent. I will get back to you within 24 business hours.';
+        faqStatusBox.className = 'rounded-lg p-3.5 text-xs sm:text-sm font-medium text-center bg-[#eef4f2] text-[#145359] border border-[#b9c9c0]';
+        faqForm.reset();
+      } else {
+        throw new Error(result.message || 'Submission failed');
+      }
+    } catch {
+      faqStatusBox.textContent = 'Something went wrong sending your question. Please email kristinapearson.counselling@gmail.com or call 613-698-5115 directly.';
+      faqStatusBox.className = 'rounded-lg p-3.5 text-xs sm:text-sm font-medium text-center bg-red-50 text-red-800 border border-red-200';
+    } finally {
+      faqSubmitBtn.disabled = false;
+      faqSubmitBtn.textContent = 'Send Question';
+    }
+  });
+</script>
 
 <style>
   .faq-page-wrapper {
