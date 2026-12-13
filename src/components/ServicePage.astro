@@ -58,9 +58,12 @@ const allServices = [
 const otherServices = allServices.filter((s) => s.href !== `/services/${slug}`);
 
 function getApproachHref(name: string): string | null {
-  if (name.includes('ACT')) return '/approaches/act';
-  if (name.includes('CBT')) return '/approaches/cbt';
-  if (name.includes('Client-Centered')) return '/approaches/client-centered-therapy';
+  const lower = name.toLowerCase();
+  if (/\bact\b/.test(lower) || lower.includes('acceptance')) return '/approaches/act';
+  if (/\bcbt\b/.test(lower) || lower.includes('cognitive')) return '/approaches/cbt';
+  if (lower.includes('client-centered') || lower.includes('client-centred') || lower.includes('person-centered')) {
+    return '/approaches/client-centered-therapy';
+  }
   return null;
 }
 

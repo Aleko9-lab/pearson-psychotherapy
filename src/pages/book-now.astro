@@ -63,8 +63,8 @@ const jsonLd = {
 
       <!-- 2-Column Main Grid -->
       <div class="book-grid">
-        <!-- Left Column: Reassurance & Clinic Details -->
-        <aside class="book-info">
+        <!-- Left Column (Desktop) / Below Form (Mobile): Reassurance & Clinic Details -->
+        <aside class="book-info order-2 lg:order-1">
           <div class="info-card">
             <h2 class="text-lg font-bold text-[#145359] mb-4">What Happens Next</h2>
             <ol class="steps-list">
@@ -131,8 +131,8 @@ const jsonLd = {
           </div>
         </aside>
 
-        <!-- Right Column: Booking Form Card -->
-        <section class="form-card">
+        <!-- Right Column (Desktop) / Top (Mobile): Booking Form Card -->
+        <section class="form-card order-1 lg:order-2">
           <h2 class="text-xl font-bold text-[#145359] mb-1">Request Your Consultation</h2>
           <p class="text-xs text-[#526060] mb-6">
             Fields marked with * are required.
@@ -329,7 +329,7 @@ const jsonLd = {
     align-items: start;
   }
 
-  @media (min-width: 860px) {
+  @media (min-width: 1024px) {
     .book-grid {
       grid-template-columns: 340px minmax(0, 1fr);
       gap: 3rem;
@@ -457,7 +457,7 @@ const jsonLd = {
     width: 100%;
     padding: 0.85rem 1.25rem;
     border-radius: 0.5rem;
-    background: #2e6b53;
+    background: #1b3c70;
     color: #ffffff;
     font-size: 0.875rem;
     font-weight: 700;
@@ -468,7 +468,7 @@ const jsonLd = {
   }
 
   .submit-btn:hover {
-    background: #235440;
+    background: #142d56;
   }
 
   .submit-btn:disabled {
