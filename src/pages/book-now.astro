@@ -63,8 +63,8 @@ const jsonLd = {
 
       <!-- 2-Column Main Grid -->
       <div class="book-grid">
-        <!-- Left Column (Desktop) / Below Form (Mobile): Reassurance & Clinic Details -->
-        <aside class="book-info order-2 lg:order-1">
+        <!-- Left Column (Desktop/Tablet) / Below Form (Mobile): Reassurance & Clinic Details -->
+        <aside class="book-info order-2 md:order-1 min-w-0">
           <div class="info-card">
             <h2 class="text-lg font-bold text-[#145359] mb-4">What Happens Next</h2>
             <ol class="steps-list">
@@ -131,8 +131,8 @@ const jsonLd = {
           </div>
         </aside>
 
-        <!-- Right Column (Desktop) / Top (Mobile): Booking Form Card -->
-        <section class="form-card order-1 lg:order-2">
+        <!-- Right Column (Desktop/Tablet) / Top (Mobile): Booking Form Card -->
+        <section class="form-card order-1 md:order-2 min-w-0">
           <h2 class="text-xl font-bold text-[#145359] mb-1">Request Your Consultation</h2>
           <p class="text-xs text-[#526060] mb-6">
             Fields marked with * are required.
@@ -329,6 +329,13 @@ const jsonLd = {
     align-items: start;
   }
 
+  @media (min-width: 768px) {
+    .book-grid {
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+  }
+
   @media (min-width: 1024px) {
     .book-grid {
       grid-template-columns: 340px minmax(0, 1fr);
@@ -398,11 +405,11 @@ const jsonLd = {
     background: rgba(255, 255, 255, 0.96);
     border: 1px solid #dce4df;
     border-radius: 1rem;
-    padding: 1.75rem;
+    padding: 1.5rem;
     box-shadow: 0 2px 8px rgba(20, 83, 89, 0.05);
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 1024px) {
     .form-card {
       padding: 2.25rem;
     }
