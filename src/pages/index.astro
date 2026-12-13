@@ -117,37 +117,18 @@ const jsonLd = {
   >
     <!-- ABOUT KRISTINA SECTION -->
     <section id="about" class="py-16 sm:py-20 px-6">
-      <div class="max-w-4xl mx-auto grid md:grid-cols-12 gap-8 items-start">
-        <!-- Headshot + Credentials -->
-        <div class="md:col-span-5 flex flex-col items-center text-center">
+      <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-y-6 md:gap-x-8 md:gap-y-5 items-start">
+        <!-- 1. Headshot -->
+        <div class="flex justify-center md:col-start-1 md:col-span-5 md:row-start-1">
           <img
             src="/images/kristina.avif"
             alt="Kristina Pearson, Registered Psychotherapist in Ottawa"
             class="w-60 sm:w-64 h-auto rounded shadow-md object-cover"
           />
-          <div class="mt-5 text-xs text-[#2b3a3a] space-y-2 leading-relaxed">
-            <p class="font-bold uppercase tracking-wider text-[#145359]">Credentials</p>
-            <p>
-              <strong class="block">Registered Psychotherapist</strong>
-              College of Registered Psychotherapists of Ontario
-            </p>
-            <p>
-              <strong class="block">Master of Arts Counselling Psychology</strong>
-              Yorkville University
-            </p>
-            <p>
-              <strong class="block">Bachelor of Arts Honours Psychology</strong>
-              Carleton University
-            </p>
-            <p>
-              <strong class="block">Applied Suicide Intervention Skills Training</strong>
-              The Distress Centre of Ottawa
-            </p>
-          </div>
         </div>
 
-        <!-- Bio Card -->
-        <div class="md:col-span-7 flex flex-col items-center min-w-0">
+        <!-- 2. Bio & Therapeutic Approaches Card -->
+        <div class="min-w-0 md:col-start-6 md:col-span-7 md:row-start-1 md:row-span-2">
           <div class="w-full bg-[#dce4df]/90 md:backdrop-blur-xs rounded-xl p-5 sm:p-8 shadow-sm text-sm leading-relaxed space-y-4">
             <div class="text-center">
               <h2 class="text-2xl font-bold text-[#1a2b2b]">Kristina Pearson</h2>
@@ -220,9 +201,34 @@ const jsonLd = {
               </ul>
             </div>
           </div>
+        </div>
+
+        <!-- 3. Credentials -->
+        <div class="text-center text-xs text-[#2b3a3a] space-y-2 leading-relaxed md:col-start-1 md:col-span-5 md:row-start-2">
+          <p class="font-bold uppercase tracking-wider text-[#145359]">Credentials</p>
+          <p>
+            <strong class="block">Registered Psychotherapist</strong>
+            College of Registered Psychotherapists of Ontario
+          </p>
+          <p>
+            <strong class="block">Master of Arts Counselling Psychology</strong>
+            Yorkville University
+          </p>
+          <p>
+            <strong class="block">Bachelor of Arts Honours Psychology</strong>
+            Carleton University
+          </p>
+          <p>
+            <strong class="block">Applied Suicide Intervention Skills Training</strong>
+            The Distress Centre of Ottawa
+          </p>
+        </div>
+
+        <!-- 4. Book Now CTA -->
+        <div class="flex justify-center md:col-start-6 md:col-span-7 md:row-start-3 md:mt-1">
           <a
             href="/book-now"
-            class="mt-6 inline-block px-8 py-2.5 rounded bg-[#4a80a8] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3a698c] transition shadow-xs"
+            class="inline-block px-8 py-2.5 rounded bg-[#4a80a8] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3a698c] transition shadow-xs"
           >
             Book Now
           </a>
