@@ -153,6 +153,11 @@ const services = [
       btn?.addEventListener('click', () => {
         menu?.classList.toggle('hidden');
       });
+      menu?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          menu.classList.add('hidden');
+        });
+      });
     </script>
   </body>
 </html>
