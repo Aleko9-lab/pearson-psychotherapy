@@ -145,7 +145,7 @@ const jsonLd = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
 
   <div
-    class="min-h-screen bg-fixed bg-cover bg-center py-12 sm:py-20 px-5 sm:px-8"
+    class="min-h-screen bg-scroll md:bg-fixed bg-cover bg-center py-12 sm:py-20 px-5 sm:px-8"
     style="background-image: url('/images/bg-watercolor.jpg');"
   >
     <article class="max-w-3xl mx-auto text-[#2b3a3a]">
@@ -190,7 +190,7 @@ const jsonLd = {
       <!-- Main Body Sections with Generous Breathing Room -->
       <div class="mt-14 flex flex-col gap-12 text-[15px] sm:text-base leading-[1.8]">
         <!-- Section 1: What It Feels Like -->
-        <section class="bg-white/80 backdrop-blur-xs rounded-2xl p-7 sm:p-10 border border-[#dce4df] shadow-xs">
+        <section class="bg-white/80 md:backdrop-blur-xs rounded-2xl p-7 sm:p-10 border border-[#dce4df] shadow-xs">
           <h2 class="text-2xl font-bold text-[#145359] mb-5">
             {feelsLikeTitle}
           </h2>
@@ -228,7 +228,7 @@ const jsonLd = {
           </div>
           <div class="grid md:grid-cols-3 gap-5">
             {approaches.map((item) => (
-              <div class="bg-[#dce4df]/85 backdrop-blur-xs rounded-xl p-6 border border-[#b9c9c0] flex flex-col">
+              <div class="bg-[#dce4df]/85 md:backdrop-blur-xs rounded-xl p-6 border border-[#b9c9c0] flex flex-col">
                 <h3 class="text-base font-bold text-[#145359] mb-3 leading-snug">
                   {item.name}
                 </h3>
@@ -241,7 +241,7 @@ const jsonLd = {
         </section>
 
         <!-- Section 4: What Sessions Look Like -->
-        <section class="bg-white/80 backdrop-blur-xs rounded-2xl p-7 sm:p-10 border border-[#dce4df] shadow-xs">
+        <section class="bg-white/80 md:backdrop-blur-xs rounded-2xl p-7 sm:p-10 border border-[#dce4df] shadow-xs">
           <h2 class="text-2xl font-bold text-[#145359] mb-5">
             What Sessions Look Like
           </h2>
@@ -253,7 +253,7 @@ const jsonLd = {
         </section>
 
         <!-- Section 5: E-E-A-T Clinical Author / Credentials Box -->
-        <section class="bg-[#eef4f2]/90 backdrop-blur-xs rounded-2xl p-6 sm:p-8 border border-[#c5d4cc] flex flex-col sm:flex-row items-center gap-6">
+        <section class="bg-[#eef4f2]/90 md:backdrop-blur-xs rounded-2xl p-6 sm:p-8 border border-[#c5d4cc] flex flex-col sm:flex-row items-center gap-6">
           <img
             src="/images/kristina.avif"
             alt="Kristina Pearson, Registered Psychotherapist in Ottawa"
