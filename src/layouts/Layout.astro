@@ -42,21 +42,21 @@ const services = [
     <title>{title}</title>
     <slot name="head" />
   </head>
-  <body class="min-h-screen bg-[#f6f8f7] text-[#2b3a3a] antialiased">
+  <body class="min-h-screen bg-[#f6f8f7] text-[#2b3a3a] antialiased overflow-x-clip">
     <!-- Sticky Header -->
     <header class="sticky top-0 z-50 bg-white md:bg-white/95 md:backdrop-blur-sm border-b border-gray-200/80 shadow-xs">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-        <a href="/" class="flex items-center gap-3 shrink-0">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 sm:gap-4">
+        <a href="/" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <img
             src="/images/logo.jpg"
             alt="Pearson Psychotherapy Clinic Logo"
-            class="h-12 w-12 object-contain rounded-full"
+            class="h-10 w-10 sm:h-12 sm:w-12 object-contain rounded-full shrink-0"
           />
-          <div class="leading-tight">
-            <span class="block text-base sm:text-lg font-bold text-[#1f3b44]">
+          <div class="leading-tight min-w-0">
+            <span class="block text-sm sm:text-lg font-bold text-[#1f3b44] leading-snug">
               Pearson Psychotherapy Clinic
             </span>
-            <span class="block text-[11px] sm:text-xs text-gray-600">
+            <span class="block text-[11px] sm:text-xs text-gray-600 leading-snug">
               Rooted in confidence, resilience, and lasting change.
             </span>
           </div>
@@ -101,8 +101,11 @@ const services = [
         <!-- Mobile Menu Button -->
         <button
           id="mobile-menu-btn"
-          class="lg:hidden p-2 rounded text-[#1f3b44] hover:bg-gray-100"
+          type="button"
+          class="lg:hidden shrink-0 p-2.5 rounded text-[#1f3b44] hover:bg-gray-100"
           aria-label="Toggle Menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -111,24 +114,24 @@ const services = [
       </div>
 
       <!-- Mobile Dropdown Menu -->
-      <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3 text-sm">
-        <a href="/#about" class="block py-1 hover:text-[#165359]">About Therapist</a>
+      <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-1.5 text-sm max-h-[calc(100vh-4.5rem)] overflow-y-auto">
+        <a href="/#about" class="block py-2 hover:text-[#165359]">About Therapist</a>
         <div class="space-y-1">
-          <a href="/#services" class="block py-1 font-semibold text-[#165359]">Services</a>
-          <div class="pl-4 space-y-1 border-l-2 border-[#dce4df]">
+          <a href="/#services" class="block py-2 font-semibold text-[#165359]">Services</a>
+          <div class="pl-4 space-y-0.5 border-l-2 border-[#dce4df]">
             {services.map((service) => (
-              <a href={service.href} class="block py-1 text-gray-600 hover:text-[#165359]">
+              <a href={service.href} class="block py-1.5 text-gray-600 hover:text-[#165359]">
                 {service.name}
               </a>
             ))}
           </div>
         </div>
-        <a href="/rates-and-insurance" class="block py-1 hover:text-[#165359]">Rates &amp; Insurance</a>
-        <a href="/#contact" class="block py-1 hover:text-[#165359]">Contact</a>
-        <a href="/faq" class="block py-1 hover:text-[#165359]">FAQ</a>
+        <a href="/rates-and-insurance" class="block py-2 hover:text-[#165359]">Rates &amp; Insurance</a>
+        <a href="/#contact" class="block py-2 hover:text-[#165359]">Contact</a>
+        <a href="/faq" class="block py-2 hover:text-[#165359]">FAQ</a>
         <a
           href="/book-now"
-          class="block text-center py-2.5 rounded bg-[#4a80a8] text-white font-bold uppercase text-xs tracking-wider"
+          class="mt-2 block text-center py-3 rounded bg-[#4a80a8] text-white font-bold uppercase text-xs tracking-wider hover:bg-[#3a698c] transition"
         >
           Book Now
         </a>
@@ -164,30 +167,30 @@ const services = [
           <!-- Quick Links -->
           <div class="md:col-span-3">
             <p class="font-bold uppercase tracking-wider text-white/95 mb-3">Quick Links</p>
-            <nav aria-label="Footer navigation" class="grid grid-cols-2 md:grid-cols-1 gap-y-2 gap-x-4 max-w-xs mx-auto md:mx-0">
-              <a href="/#about" class="text-white/80 hover:text-white transition">About</a>
-              <a href="/#services" class="text-white/80 hover:text-white transition">Services</a>
-              <a href="/rates-and-insurance" class="text-white/80 hover:text-white transition">Rates &amp; Insurance</a>
-              <a href="/faq" class="text-white/80 hover:text-white transition">FAQ</a>
-              <a href="/book-now" class="text-white/80 hover:text-white transition">Book Now</a>
-              <a href="/privacy-policy" class="text-white/80 hover:text-white transition">Privacy Policy</a>
+            <nav aria-label="Footer navigation" class="grid grid-cols-2 md:grid-cols-1 gap-y-1 gap-x-4 max-w-xs mx-auto md:mx-0">
+              <a href="/#about" class="py-1.5 md:py-1 text-white/80 hover:text-white transition">About</a>
+              <a href="/#services" class="py-1.5 md:py-1 text-white/80 hover:text-white transition">Services</a>
+              <a href="/rates-and-insurance" class="py-1.5 md:py-1 text-white/80 hover:text-white transition">Rates &amp; Insurance</a>
+              <a href="/faq" class="py-1.5 md:py-1 text-white/80 hover:text-white transition">FAQ</a>
+              <a href="/book-now" class="py-1.5 md:py-1 text-white/80 hover:text-white transition">Book Now</a>
+              <a href="/privacy-policy" class="py-1.5 md:py-1 text-white/80 hover:text-white transition">Privacy Policy</a>
             </nav>
           </div>
 
           <!-- Contact & Location -->
-          <div class="md:col-span-4 space-y-2">
+          <div class="md:col-span-4 space-y-2 min-w-0">
             <p class="font-bold uppercase tracking-wider text-white/95 mb-3">Contact &amp; Location</p>
             <p>201-2609 Fenton Rd, Ottawa, ON K1T 3T8 (Findlay Creek)</p>
             <p class="text-white/75">In-Person, Virtual &amp; Phone Therapy Across Ontario</p>
             <p class="pt-1">
-              <a href="tel:6136985115" class="text-white font-semibold hover:underline">
+              <a href="tel:6136985115" class="inline-block py-1 text-white font-semibold hover:underline">
                 613-698-5115
               </a>
             </p>
             <p>
               <a
                 href="mailto:kristinapearson.counselling@gmail.com"
-                class="text-white/80 hover:text-white hover:underline break-words"
+                class="inline-block py-1 text-white/80 hover:text-white hover:underline [overflow-wrap:anywhere]"
               >
                 kristinapearson.counselling@gmail.com
               </a>
@@ -213,11 +216,13 @@ const services = [
       const btn = document.getElementById('mobile-menu-btn');
       const menu = document.getElementById('mobile-menu');
       btn?.addEventListener('click', () => {
-        menu?.classList.toggle('hidden');
+        const isHidden = menu?.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!isHidden));
       });
       menu?.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', () => {
           menu.classList.add('hidden');
+          btn?.setAttribute('aria-expanded', 'false');
         });
       });
     </script>

@@ -130,8 +130,9 @@ const faqSections: FaqCategory[] = [
       {
         question: 'Do you offer direct billing for psychotherapy in Ontario?',
         answer: [
-          'Yes. We offer direct billing through Sun Life and TELUS Health eClaims, which covers many major extended health insurers including Canada Life (and the Public Service Health Care Plan / PSHCP), Manulife, Desjardins, iA Financial, Chambers of Commerce, Beneva, and more.',
-          'Direct billing eligibility depends on your individual policy rules. If your plan does not permit direct billing—or if your insurer is not on our direct-billing network—you will receive an official CRPO receipt after each session for easy reimbursement.',
+          'Yes—direct billing is live now for eligible Sun Life extended health plans.',
+          'We are also registered and launching direct billing soon via TELUS Health eClaims (including Canada Life / PSHCP, Manulife, Desjardins, iA Financial, Beneva, Equitable Life, Chambers of Commerce Group Insurance, Cowan, Johnston Group, Maximum Benefit, and People Corporation), as well as Medavie Blue Cross (including Veterans Affairs Canada [VAC], RCMP, and Canadian Armed Forces [CAF]) and Green Shield Canada (GSC).',
+          'In the meantime, for all non-Sun Life plans (or policies that do not permit direct billing), you pay at the time of your session and receive an official CRPO receipt immediately afterward for fast online reimbursement through your insurer’s portal or app.',
         ],
       },
       {
@@ -292,16 +293,16 @@ const jsonLd = {
           <p class="mt-3 text-sm sm:text-base text-white/85 max-w-xl mx-auto leading-relaxed">
             If you have additional questions or would like to explore whether psychotherapy is right for you, you’re encouraged to reach out for a free 15-minute consultation.
           </p>
-          <div class="mt-7 flex flex-wrap justify-center gap-3">
+          <div class="mt-7 flex flex-col sm:flex-row flex-wrap justify-center gap-3">
             <a
               href="/book-now"
-              class="px-8 py-3 rounded bg-[#4a80a8] text-white text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-[#3a698c] transition shadow-xs"
+              class="w-full sm:w-auto px-8 py-3 rounded bg-[#4a80a8] text-white text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-[#3a698c] transition shadow-xs"
             >
               Book a Free Consultation
             </a>
             <a
               href="/#contact"
-              class="px-7 py-3 rounded bg-white/10 border border-white/25 text-white text-xs sm:text-sm font-semibold hover:bg-white/20 transition"
+              class="w-full sm:w-auto px-7 py-3 rounded bg-white/10 border border-white/25 text-white text-xs sm:text-sm font-semibold hover:bg-white/20 transition"
             >
               Send Us a Message
             </a>
@@ -317,8 +318,14 @@ const jsonLd = {
     min-height: 100vh;
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
-    padding: 4.5rem 1.25rem 6rem;
+    background-attachment: scroll;
+    padding: 3rem 1.25rem 4.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .faq-page-wrapper {
+      background-attachment: fixed;
+    }
   }
 
   @media (min-width: 640px) {
@@ -335,6 +342,7 @@ const jsonLd = {
 
   .faq-breadcrumb {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
@@ -406,7 +414,8 @@ const jsonLd = {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
+    gap: 1.25rem;
+    text-align: left;
     cursor: pointer;
     list-style: none;
     font-size: 1rem;
@@ -440,12 +449,18 @@ const jsonLd = {
 
   .faq-answer {
     padding-top: 0.9rem;
-    padding-right: 2rem;
+    padding-right: 0;
     font-size: 0.95rem;
     line-height: 1.8;
     color: #2b3a3a;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .faq-answer {
+      padding-right: 2rem;
+    }
   }
 </style>

@@ -57,6 +57,13 @@ const allServices = [
 
 const otherServices = allServices.filter((s) => s.href !== `/services/${slug}`);
 
+function getApproachHref(name: string): string | null {
+  if (name.includes('ACT')) return '/approaches/act';
+  if (name.includes('CBT')) return '/approaches/cbt';
+  if (name.includes('Client-Centered')) return '/approaches/client-centered-therapy';
+  return null;
+}
+
 const pageUrl = `https://pearsonpsychotherapyclinic.ca/services/${slug}`;
 
 const jsonLd = {
@@ -150,7 +157,7 @@ const jsonLd = {
   >
     <article class="max-w-3xl mx-auto text-[#2b3a3a]">
       <!-- Breadcrumbs -->
-      <nav aria-label="Breadcrumb" class="mb-10 text-xs text-gray-600 flex items-center justify-center gap-2">
+      <nav aria-label="Breadcrumb" class="mb-8 sm:mb-10 text-xs text-gray-600 flex flex-wrap items-center justify-center gap-2">
         <a href="/" class="hover:text-[#145359] hover:underline">Home</a>
         <span>/</span>
         <a href="/#services" class="hover:text-[#145359] hover:underline">Services</a>
@@ -171,16 +178,16 @@ const jsonLd = {
         <p class="mt-4 text-sm sm:text-base text-[#2b3a3a]/85 max-w-xl mx-auto leading-relaxed">
           {subtitle}
         </p>
-        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <div class="mt-7 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
           <a
             href="/book-now"
-            class="px-7 py-3 rounded bg-[#1b3c70] text-white text-xs sm:text-sm font-semibold tracking-wide shadow-xs hover:bg-[#142e57] transition"
+            class="w-full sm:w-auto text-center px-7 py-3 rounded bg-[#1b3c70] text-white text-xs sm:text-sm font-semibold tracking-wide shadow-xs hover:bg-[#142e57] transition"
           >
             Book a Free 15-Minute Consultation
           </a>
           <a
             href="/rates-and-insurance"
-            class="px-6 py-3 rounded bg-white/80 border border-[#b9c9c0] text-[#145359] text-xs sm:text-sm font-semibold hover:bg-white transition"
+            class="w-full sm:w-auto text-center px-6 py-3 rounded bg-white/80 border border-[#b9c9c0] text-[#145359] text-xs sm:text-sm font-semibold hover:bg-white transition"
           >
             Rates &amp; Direct Billing ($185)
           </a>
@@ -190,7 +197,7 @@ const jsonLd = {
       <!-- Main Body Sections with Generous Breathing Room -->
       <div class="mt-14 flex flex-col gap-12 text-[15px] sm:text-base leading-[1.8]">
         <!-- Section 1: What It Feels Like -->
-        <section class="bg-white/80 md:backdrop-blur-xs rounded-2xl p-7 sm:p-10 border border-[#dce4df] shadow-xs">
+        <section class="bg-white/80 md:backdrop-blur-xs rounded-2xl p-5 sm:p-10 border border-[#dce4df] shadow-xs">
           <h2 class="text-2xl font-bold text-[#145359] mb-5">
             {feelsLikeTitle}
           </h2>
@@ -227,21 +234,33 @@ const jsonLd = {
             <p>{approachIntro}</p>
           </div>
           <div class="grid md:grid-cols-3 gap-5">
-            {approaches.map((item) => (
-              <div class="bg-[#dce4df]/85 md:backdrop-blur-xs rounded-xl p-6 border border-[#b9c9c0] flex flex-col">
-                <h3 class="text-base font-bold text-[#145359] mb-3 leading-snug">
-                  {item.name}
-                </h3>
-                <p class="text-sm leading-relaxed text-[#2b3a3a]">
-                  {item.description}
-                </p>
-              </div>
-            ))}
+            {approaches.map((item) => {
+              const approachHref = getApproachHref(item.name);
+              return (
+                <div class="bg-[#dce4df]/85 md:backdrop-blur-xs rounded-xl p-6 border border-[#b9c9c0] flex flex-col">
+                  <h3 class="text-base font-bold text-[#145359] mb-3 leading-snug">
+                    {item.name}
+                  </h3>
+                  <p class="text-sm leading-relaxed text-[#2b3a3a]">
+                    {item.description}
+                  </p>
+                  {approachHref && (
+                    <a
+                      href={approachHref}
+                      class="group mt-auto pt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#145359] hover:text-[#4a80a8] transition"
+                    >
+                      <span>Learn more</span>
+                      <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                    </a>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </section>
 
         <!-- Section 4: What Sessions Look Like -->
-        <section class="bg-white/80 md:backdrop-blur-xs rounded-2xl p-7 sm:p-10 border border-[#dce4df] shadow-xs">
+        <section class="bg-white/80 md:backdrop-blur-xs rounded-2xl p-5 sm:p-10 border border-[#dce4df] shadow-xs">
           <h2 class="text-2xl font-bold text-[#145359] mb-5">
             What Sessions Look Like
           </h2>
@@ -267,7 +286,7 @@ const jsonLd = {
               Kristina Pearson, MA, RP
             </h3>
             <p class="text-xs sm:text-sm text-[#2b3a3a]/90 mt-1.5 leading-relaxed">
-              Clinical Director &amp; Registered Psychotherapist with the College of Registered Psychotherapists of Ontario (CRPO). Offering in-person therapy in Findlay Creek (Ottawa South) with free parking, plus virtual and phone sessions across Ontario. Direct billing available via Sun Life and TELUS Health eClaims (including Canada Life / PSHCP, Manulife, and Desjardins), with official CRPO receipts for all other plans.
+              Clinical Director &amp; Registered Psychotherapist with the College of Registered Psychotherapists of Ontario (CRPO). Offering in-person therapy in Findlay Creek (Ottawa South) with free parking, plus virtual and phone sessions across Ontario. Direct billing is live now for Sun Life—with TELUS Health eClaims, Medavie Blue Cross (VAC &amp; RCMP), and Green Shield Canada coming soon—and official CRPO receipts are provided immediately after every session for all other plans.
             </p>
             <a href="/#about" class="inline-block mt-2.5 text-xs font-bold text-[#4a80a8] hover:underline">
               Read Kristina's full bio &amp; credentials &rarr;

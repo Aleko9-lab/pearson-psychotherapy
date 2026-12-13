@@ -2,19 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import SessionRatesGrid from '../components/SessionRatesGrid.astro';
 
-const insurers = [
-  'Canada Life (incl. PSHCP)',
-  'Sun Life',
-  'Manulife',
-  'Desjardins Insurance',
-  'iA Financial (Industrial Alliance)',
-  'Chambers of Commerce Group Insurance',
-  'Beneva',
-  'Equitable Life',
-  'Empire Life',
-  'Cowan',
-];
-
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -24,7 +11,7 @@ const jsonLd = {
       url: 'https://pearsonpsychotherapyclinic.ca/rates-and-insurance',
       name: 'Therapy Rates & Insurance Direct Billing in Ottawa | Pearson Psychotherapy Clinic',
       description:
-        'Psychotherapy rates ($185 / 50 min, HST-exempt) and direct billing in Ottawa (Findlay Creek) and across Ontario for Sun Life, Canada Life (PSHCP), Manulife, Desjardins, and TELUS Health eClaims.',
+        'Psychotherapy rates ($185 / 50 min, HST-exempt) and insurance billing in Ottawa (Findlay Creek) and across Ontario. Direct billing available now for Sun Life; TELUS Health eClaims, Medavie Blue Cross (VAC, RCMP & CAF), and Green Shield Canada coming soon, with immediate CRPO receipts for all other plans.',
       inLanguage: 'en-CA',
       about: {
         '@id': 'https://pearsonpsychotherapyclinic.ca/#clinic',
@@ -91,7 +78,7 @@ const jsonLd = {
 
 <Layout
   title="Therapy Rates & Insurance Direct Billing in Ottawa | Pearson Psychotherapy Clinic"
-  description="Transparent psychotherapy rates ($185 / 50 min, HST-exempt) and direct billing in Findlay Creek, Ottawa South & online across Ontario. Direct billing via Sun Life & TELUS Health eClaims (Canada Life / PSHCP, Manulife, Desjardins)."
+  description="Transparent psychotherapy rates ($185 / 50 min, HST-exempt) in Findlay Creek, Ottawa South & online across Ontario. Direct billing live for Sun Life; TELUS Health eClaims, Medavie Blue Cross (VAC & RCMP) & Green Shield coming soon, with immediate CRPO receipts for all other plans."
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
 
@@ -110,10 +97,10 @@ const jsonLd = {
       <!-- Editorial Header -->
       <header class="rates-header">
         <h1 class="text-3xl sm:text-4xl font-bold text-[#145359] leading-tight tracking-tight">
-          Psychotherapy Rates &amp; Insurance Direct Billing
+          Psychotherapy Rates &amp; Insurance
         </h1>
         <p class="mt-4 text-sm sm:text-base text-[#2b3a3a]/85 leading-relaxed">
-          Transparent session fees for in-person therapy in Findlay Creek (Ottawa South) and virtual or phone care across Ontario. Psychotherapy provided by a Registered Psychotherapist (RP) is <strong>HST-exempt</strong>, and direct billing is available for most major insurers.
+          Transparent session fees for in-person therapy in Findlay Creek (Ottawa South) and virtual or phone care across Ontario. Psychotherapy provided by a Registered Psychotherapist (RP) is <strong>HST-exempt</strong> and covered by most extended health plans—with direct billing live now for <strong>Sun Life</strong>, additional portals launching soon, and immediate CRPO receipts for all other plans.
         </p>
       </header>
 
@@ -129,40 +116,61 @@ const jsonLd = {
             Direct Billing &amp; Extended Health Insurance
           </h2>
           <p class="mt-3 text-sm sm:text-base text-[#2b3a3a]/90 leading-relaxed max-w-2xl mx-auto">
-            Psychotherapy provided by a <strong>Registered Psychotherapist (CRPO)</strong> is covered by most extended health benefit plans in Ontario—including the <strong>Public Service Health Care Plan (PSHCP)</strong>. To reduce out-of-pocket costs, we offer direct billing through <strong>Sun Life</strong> and <strong>TELUS Health eClaims</strong>.
+            Psychotherapy by a <strong>Registered Psychotherapist (RP, CRPO)</strong> is covered by most Ontario extended health plans, including the <strong>Public Service Health Care Plan (PSHCP)</strong>.
           </p>
         </div>
 
-        <!-- Participating Insurers Pill Grid -->
-        <div class="insurer-pills-wrapper">
-          <p class="text-xs font-bold uppercase tracking-wider text-[#145359] text-center mb-4">
-            Participating Direct Billing Insurers
-          </p>
-          <ul class="insurer-pills">
-            {insurers.map((insurer) => (
-              <li class="insurer-pill">{insurer}</li>
-            ))}
-          </ul>
-          <p class="mt-4 text-xs text-center text-[#526060] leading-relaxed">
-            Direct billing is submitted electronically through <strong>Sun Life</strong> and the <strong>TELUS Health eClaims</strong> network.
-          </p>
+        <!-- Clean 2-Column Direct Billing Grid -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <!-- Left Card: Available Today -->
+          <div class="bg-[#dce4df]/60 border border-[#b9c9c0] rounded-xl p-5 sm:p-6 text-left">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#145359]">
+              Available Today
+            </p>
+            <div class="mt-4 space-y-4 text-xs sm:text-sm text-[#2b3a3a] leading-relaxed">
+              <div>
+                <h3 class="font-bold text-[#145359]">Sun Life — Direct Billing</h3>
+                <p class="mt-1">
+                  Electronic direct billing is live for eligible Sun Life plans. Bring your policy details to your first session.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#b9c9c0]">
+                <h3 class="font-bold text-[#145359]">All Other Plans — Instant CRPO Receipts</h3>
+                <p class="mt-1">
+                  Psychotherapy with a Registered Psychotherapist (RP) is covered by most extended health plans. Pay at your session and receive an official receipt immediately—including Kristina’s <strong>CRPO registration number (#11115)</strong>—for quick online submission through your insurer’s app or portal (or for claiming as a medical expense on your taxes).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Card: Direct Billing Coming Soon -->
+          <div class="bg-white/80 border border-[#dce4df] rounded-xl p-5 sm:p-6 text-left">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#526060]">
+              Direct Billing Coming Soon
+            </p>
+            <p class="mt-3 text-xs sm:text-sm text-[#2b3a3a]/90 leading-relaxed">
+              We are expanding electronic direct billing to additional portals shortly:
+            </p>
+            <ul class="mt-4 space-y-3 text-xs sm:text-sm text-[#2b3a3a] leading-relaxed">
+              <li>
+                <strong class="text-[#145359]">TELUS Health eClaims:</strong> Canada Life (incl. PSHCP), Manulife, Desjardins, iA Financial, Beneva, Equitable Life, Chambers of Commerce, Cowan, Johnston Group, Maximum Benefit, and People Corporation.
+              </li>
+              <li>
+                <strong class="text-[#145359]">Medavie Blue Cross:</strong> Veterans Affairs Canada (VAC), RCMP, and Canadian Armed Forces (CAF).
+              </li>
+              <li>
+                <strong class="text-[#145359]">Green Shield Canada (GSC)</strong>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <!-- Future Placeholder: Medavie Blue Cross (VAC / RCMP / CAF) & Green Shield can be inserted right here once verified -->
-
-        <!-- 3-Column Billing & Policy Details -->
-        <div class="policy-grid">
+        <!-- 2-Column Billing & Policy Details -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="policy-box">
             <h3 class="text-sm font-bold text-[#145359] mb-2">Check Your Plan Rules</h3>
             <p class="text-xs sm:text-sm text-[#2b3a3a]/90 leading-relaxed">
-              Direct billing eligibility depends on your individual policy—some plans require clients to pay upfront and submit receipts manually. We recommend confirming your coverage for a <strong>Registered Psychotherapist (RP)</strong> and your annual maximum before your first session.
-            </p>
-          </div>
-
-          <div class="policy-box">
-            <h3 class="text-sm font-bold text-[#145359] mb-2">Official CRPO Receipts</h3>
-            <p class="text-xs sm:text-sm text-[#2b3a3a]/90 leading-relaxed">
-              If your insurer is not listed above—or if your plan does not permit direct billing—you will receive an official receipt after every session containing Kristina’s <strong>CRPO registration number</strong> for quick reimbursement (or for claiming as a medical expense on your taxes).
+              Coverage and direct billing eligibility depend on your individual policy—some plans require clients to pay upfront and submit receipts manually. We recommend confirming your coverage for a <strong>Registered Psychotherapist (RP)</strong> and your annual maximum before your first session.
             </p>
           </div>
 
@@ -183,16 +191,16 @@ const jsonLd = {
         <p class="mt-3 text-sm sm:text-base text-white/85 max-w-xl mx-auto leading-relaxed">
           Book a free 15-minute phone consultation to talk through your goals, scheduling, and insurance questions—no pressure, no obligation.
         </p>
-        <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <div class="mt-7 flex flex-col sm:flex-row flex-wrap justify-center gap-3">
           <a
             href="/book-now"
-            class="px-8 py-3 rounded bg-[#4a80a8] text-white text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-[#3a698c] transition shadow-xs"
+            class="w-full sm:w-auto px-8 py-3 rounded bg-[#4a80a8] text-white text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-[#3a698c] transition shadow-xs"
           >
             Book a Free Consultation
           </a>
           <a
             href="/faq"
-            class="px-7 py-3 rounded bg-white/10 border border-white/25 text-white text-xs sm:text-sm font-semibold hover:bg-white/20 transition"
+            class="w-full sm:w-auto px-7 py-3 rounded bg-white/10 border border-white/25 text-white text-xs sm:text-sm font-semibold hover:bg-white/20 transition"
           >
             Read Our FAQ
           </a>
@@ -207,8 +215,14 @@ const jsonLd = {
     min-height: 100vh;
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
-    padding: 4.5rem 1.25rem 6rem;
+    background-attachment: scroll;
+    padding: 3rem 1.25rem 4.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .rates-page-wrapper {
+      background-attachment: fixed;
+    }
   }
 
   @media (min-width: 640px) {
@@ -225,6 +239,7 @@ const jsonLd = {
 
   .rates-breadcrumb {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
@@ -261,27 +276,19 @@ const jsonLd = {
     margin-top: 3.5rem;
   }
 
-  .session-grid {
-    margin-top: 2.5rem;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+  .insurance-card {
+    margin-top: 4rem;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #dce4df;
+    border-radius: 1.25rem;
+    padding: 1.5rem 1.25rem;
+    box-shadow: 0 2px 8px rgba(20, 83, 89, 0.04);
   }
 
   @media (min-width: 768px) {
-    .session-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .insurance-card {
+      backdrop-filter: blur(4px);
     }
-  }
-
-  .insurance-card {
-    margin-top: 4rem;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(4px);
-    border: 1px solid #dce4df;
-    border-radius: 1.25rem;
-    padding: 2rem 1.5rem;
-    box-shadow: 0 2px 8px rgba(20, 83, 89, 0.04);
   }
 
   @media (min-width: 640px) {
@@ -294,43 +301,6 @@ const jsonLd = {
     text-align: center;
     padding-bottom: 2rem;
     border-bottom: 1px solid #dce4df;
-  }
-
-  .insurer-pills-wrapper {
-    margin-top: 2rem;
-  }
-
-  .insurer-pills {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.65rem;
-  }
-
-  .insurer-pill {
-    background: #eef4f2;
-    border: 1px solid #c5d4cc;
-    color: #145359;
-    font-size: 0.85rem;
-    font-weight: 600;
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
-  }
-
-  .policy-grid {
-    margin-top: 2.5rem;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-  @media (min-width: 768px) {
-    .policy-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
 
   .policy-box {

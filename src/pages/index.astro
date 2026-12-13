@@ -147,8 +147,8 @@ const jsonLd = {
         </div>
 
         <!-- Bio Card -->
-        <div class="md:col-span-7 flex flex-col items-center">
-          <div class="bg-[#dce4df]/90 md:backdrop-blur-xs rounded-xl p-6 sm:p-8 shadow-sm text-sm leading-relaxed space-y-4">
+        <div class="md:col-span-7 flex flex-col items-center min-w-0">
+          <div class="w-full bg-[#dce4df]/90 md:backdrop-blur-xs rounded-xl p-5 sm:p-8 shadow-sm text-sm leading-relaxed space-y-4">
             <div class="text-center">
               <h2 class="text-2xl font-bold text-[#1a2b2b]">Kristina Pearson</h2>
               <p class="text-xs font-bold text-[#2b3a3a] mt-1">
@@ -169,29 +169,53 @@ const jsonLd = {
                 Therapeutic Approaches
               </p>
               <ul class="space-y-2.5">
-                <li class="bg-white/65 border border-[#c5d4cc] rounded-lg px-4 py-3 text-left">
-                  <p class="text-sm font-bold text-[#145359]">
-                    Acceptance &amp; Commitment Therapy (ACT)
-                  </p>
-                  <p class="text-xs text-[#2b3a3a]/85 mt-0.5 leading-relaxed">
-                    Build psychological flexibility and take meaningful action guided by your values.
-                  </p>
+                <li>
+                  <a
+                    href="/approaches/act"
+                    class="flex items-center justify-between gap-3 sm:gap-4 bg-white/65 border border-[#c5d4cc] rounded-lg px-4 py-3.5 sm:py-3 text-left hover:bg-white/90 hover:border-[#145359] transition group"
+                  >
+                    <div class="min-w-0">
+                      <p class="text-sm font-bold text-[#145359]">
+                        Acceptance &amp; Commitment Therapy (ACT)
+                      </p>
+                      <p class="text-xs text-[#2b3a3a]/85 mt-0.5 leading-relaxed">
+                        Build psychological flexibility and take meaningful action guided by your values.
+                      </p>
+                    </div>
+                    <span aria-hidden="true" class="text-[#145359] font-semibold shrink-0 transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                  </a>
                 </li>
-                <li class="bg-white/65 border border-[#c5d4cc] rounded-lg px-4 py-3 text-left">
-                  <p class="text-sm font-bold text-[#145359]">
-                    Cognitive Behavioural Therapy (CBT)
-                  </p>
-                  <p class="text-xs text-[#2b3a3a]/85 mt-0.5 leading-relaxed">
-                    Practical, structured tools to recognize and shift unhelpful thought and behaviour patterns.
-                  </p>
+                <li>
+                  <a
+                    href="/approaches/cbt"
+                    class="flex items-center justify-between gap-3 sm:gap-4 bg-white/65 border border-[#c5d4cc] rounded-lg px-4 py-3.5 sm:py-3 text-left hover:bg-white/90 hover:border-[#145359] transition group"
+                  >
+                    <div class="min-w-0">
+                      <p class="text-sm font-bold text-[#145359]">
+                        Cognitive Behavioural Therapy (CBT)
+                      </p>
+                      <p class="text-xs text-[#2b3a3a]/85 mt-0.5 leading-relaxed">
+                        Practical, structured tools to recognize and shift unhelpful thought and behaviour patterns.
+                      </p>
+                    </div>
+                    <span aria-hidden="true" class="text-[#145359] font-semibold shrink-0 transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                  </a>
                 </li>
-                <li class="bg-white/65 border border-[#c5d4cc] rounded-lg px-4 py-3 text-left">
-                  <p class="text-sm font-bold text-[#145359]">
-                    Client-Centered Therapy
-                  </p>
-                  <p class="text-xs text-[#2b3a3a]/85 mt-0.5 leading-relaxed">
-                    Collaborative, non-judgmental care tailored to your pace, goals, and lived experience.
-                  </p>
+                <li>
+                  <a
+                    href="/approaches/client-centered-therapy"
+                    class="flex items-center justify-between gap-3 sm:gap-4 bg-white/65 border border-[#c5d4cc] rounded-lg px-4 py-3.5 sm:py-3 text-left hover:bg-white/90 hover:border-[#145359] transition group"
+                  >
+                    <div class="min-w-0">
+                      <p class="text-sm font-bold text-[#145359]">
+                        Client-Centered Therapy
+                      </p>
+                      <p class="text-xs text-[#2b3a3a]/85 mt-0.5 leading-relaxed">
+                        Collaborative, non-judgmental care tailored to your pace, goals, and lived experience.
+                      </p>
+                    </div>
+                    <span aria-hidden="true" class="text-[#145359] font-semibold shrink-0 transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                  </a>
                 </li>
               </ul>
             </div>
@@ -243,12 +267,23 @@ const jsonLd = {
         <SessionRatesGrid />
 
         <!-- Direct Billing Summary Banner -->
-        <div class="mt-8 bg-white/90 md:backdrop-blur-xs rounded-xl p-6 sm:p-7 border border-[#b9c9c0] shadow-xs text-center">
+        <div class="mt-8 bg-white/90 md:backdrop-blur-xs rounded-xl p-5 sm:p-7 border border-[#b9c9c0] shadow-xs text-center">
           <p class="text-xs font-bold uppercase tracking-wider text-[#145359]">
             Extended Health Insurance &amp; Direct Billing
           </p>
-          <p class="mt-2 text-xs sm:text-sm text-[#2b3a3a] max-w-2xl mx-auto leading-relaxed">
-            Direct billing is available through <strong>Sun Life</strong> and <strong>TELUS Health eClaims</strong>—including <strong>Canada Life (PSHCP)</strong>, <strong>Manulife</strong>, <strong>Desjardins</strong>, <strong>iA Financial</strong>, and more. Official CRPO receipts are provided for all other plans, and psychotherapy is HST-exempt.
+          <ul class="mt-3.5 max-w-2xl mx-auto space-y-2.5 text-left sm:text-center text-xs sm:text-sm text-[#2b3a3a] leading-relaxed">
+            <li>
+              <strong class="text-[#145359]">Available Now:</strong> Direct billing for <strong>Sun Life</strong>.
+            </li>
+            <li>
+              <strong class="text-[#145359]">Coming Soon:</strong> Direct billing via <strong>TELUS Health eClaims</strong> (Canada Life / PSHCP, Manulife, Desjardins, iA Financial, and more).
+            </li>
+            <li>
+              <strong class="text-[#145359]">Also Coming Soon:</strong> Direct billing for <strong>Medavie Blue Cross</strong> (VAC &amp; RCMP) and <strong>Green Shield Canada</strong>.
+            </li>
+          </ul>
+          <p class="mt-3.5 text-xs text-[#526060] max-w-2xl mx-auto leading-relaxed">
+            In the meantime, official CRPO receipts are provided immediately after every session for easy online reimbursement with all other extended health plans, and psychotherapy is HST-exempt.
           </p>
           <a
             href="/rates-and-insurance"
@@ -266,11 +301,11 @@ const jsonLd = {
         <h2 class="text-2xl sm:text-3xl font-bold text-[#145359] text-center">Get in Touch</h2>
 
         <div class="mt-8 grid sm:grid-cols-2 gap-8 items-center">
-          <div class="text-center sm:text-left text-sm space-y-1.5">
+          <div class="text-center sm:text-left text-sm space-y-1.5 min-w-0">
             <p class="font-bold text-base text-[#1a2b2b]">Pearson Psychotherapy Clinic</p>
-            <p><a href="tel:6136985115" class="hover:underline">613-698-5115</a></p>
+            <p><a href="tel:6136985115" class="inline-block py-0.5 hover:underline">613-698-5115</a></p>
             <p>
-              <a href="mailto:kristinapearson.counselling@gmail.com" class="hover:underline">
+              <a href="mailto:kristinapearson.counselling@gmail.com" class="inline-block py-0.5 hover:underline [overflow-wrap:anywhere]">
                 kristinapearson.counselling@gmail.com
               </a>
             </p>
@@ -290,7 +325,7 @@ const jsonLd = {
         </div>
 
         <!-- Contact Form Card -->
-        <div class="mt-10 max-w-md mx-auto bg-white/95 rounded-xl p-6 sm:p-8 shadow-sm border border-gray-200/80">
+        <div class="mt-10 max-w-md mx-auto bg-white/95 rounded-xl p-5 sm:p-8 shadow-sm border border-gray-200/80">
           <h3 class="text-xl font-bold italic text-[#145359] text-center">Send a Message</h3>
           <form id="home-contact-form" action="https://api.web3forms.com/submit" method="POST" class="mt-5 space-y-4 text-xs">
             <input type="hidden" name="access_key" value="7e1f45b7-2bef-4969-a9c5-cfd066388c3b" />
@@ -298,29 +333,29 @@ const jsonLd = {
             <input type="hidden" name="from_name" value="Pearson Psychotherapy Website" />
             <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
 
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="home_first_name" class="block text-gray-600 mb-1">First name *</label>
-                <input id="home_first_name" name="first_name" type="text" required class="w-full rounded bg-[#dbe1e6] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#145359]" />
+                <input id="home_first_name" name="first_name" type="text" required class="w-full rounded bg-[#dbe1e6] px-3 py-2.5 sm:py-2 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#145359]" />
               </div>
               <div>
                 <label for="home_last_name" class="block text-gray-600 mb-1">Last name</label>
-                <input id="home_last_name" name="last_name" type="text" class="w-full rounded bg-[#dbe1e6] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#145359]" />
+                <input id="home_last_name" name="last_name" type="text" class="w-full rounded bg-[#dbe1e6] px-3 py-2.5 sm:py-2 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#145359]" />
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="home_email" class="block text-gray-600 mb-1">Email *</label>
-                <input id="home_email" name="email" type="email" required class="w-full rounded bg-[#dbe1e6] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#145359]" />
+                <input id="home_email" name="email" type="email" required class="w-full rounded bg-[#dbe1e6] px-3 py-2.5 sm:py-2 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#145359]" />
               </div>
               <div>
                 <label for="home_phone" class="block text-gray-600 mb-1">Phone</label>
-                <input id="home_phone" name="phone" type="tel" class="w-full rounded bg-[#dbe1e6] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#145359]" />
+                <input id="home_phone" name="phone" type="tel" class="w-full rounded bg-[#dbe1e6] px-3 py-2.5 sm:py-2 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#145359]" />
               </div>
             </div>
             <div>
               <label for="home_message" class="block text-gray-600 mb-1">How can I help?</label>
-              <textarea id="home_message" name="message" rows="4" class="w-full rounded bg-[#dbe1e6] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#145359]"></textarea>
+              <textarea id="home_message" name="message" rows="4" class="w-full rounded bg-[#dbe1e6] px-3 py-2.5 sm:py-2 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#145359]"></textarea>
             </div>
             <p class="text-[11px] text-[#526060] leading-relaxed bg-[#f6f9f8] border border-[#dce4df] rounded-lg px-3 py-2">
               For your privacy, please do not include sensitive personal health information or urgent crisis details in this form. Web forms and email are not guaranteed to be confidential.
@@ -328,7 +363,7 @@ const jsonLd = {
             <button
               type="submit"
               id="home-submit-btn"
-              class="w-full py-2.5 rounded bg-[#2e6b53] text-white font-semibold hover:bg-[#235440] transition cursor-pointer"
+              class="w-full py-3 sm:py-2.5 rounded bg-[#2e6b53] text-white text-sm sm:text-xs font-semibold hover:bg-[#235440] transition cursor-pointer"
             >
               Submit
             </button>

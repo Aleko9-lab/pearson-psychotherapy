@@ -11,9 +11,14 @@ Follow these permanent project rules whenever working on this repository.
 - **Email:** kristinapearson.counselling@gmail.com
 - **Address:** 201-2609 Fenton Rd, Ottawa, ON K1T 3T8 (Findlay Creek)
 
-## Fees & Consultations
+## Fees, Consultations & Direct Billing
 - **Session Rate:** $185 / 50 min (HST-exempt).
 - **Consultation:** Free 15-minute phone consultation.
+- **Direct Billing (3-Tier Status — never imply coming-soon portals are active today):**
+  1. **Available Now:** Direct billing is LIVE for **Sun Life**.
+  2. **Coming Soon — TELUS Health eClaims:** Registered and launching shortly for participating insurers, including Canada Life (PSHCP), Manulife, Desjardins, iA Financial, Beneva, Equitable Life, Chambers of Commerce Group Insurance, Cowan, Johnston Group, Maximum Benefit, and People Corporation.
+  3. **Coming Soon — Additional Portals:** **Medavie Blue Cross** (including Veterans Affairs Canada [VAC], RCMP, and Canadian Armed Forces [CAF] coverage) and **Green Shield Canada (GSC)**.
+  - **In the Meantime (All Other Plans):** Clients pay at the time of their session and receive an official CRPO receipt immediately afterward for fast online reimbursement through their insurer's portal or app.
 
 ## Booking Rules
 - **No Direct Owl Practice Links:** Never add direct Owl Practice self-booking links anywhere on the site.
