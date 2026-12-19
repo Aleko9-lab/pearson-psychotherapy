@@ -30,6 +30,9 @@ const services = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
@@ -37,7 +40,14 @@ const services = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content="https://pearsonpsychotherapyclinic.ca/images/hero-forest.jpg" />
     <meta property="og:locale" content="en_CA" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://pearsonpsychotherapyclinic.ca/images/hero-forest.jpg" />
 
     <title>{title}</title>
     <slot name="head" />
@@ -50,6 +60,8 @@ const services = [
           <img
             src="/images/logo.jpg"
             alt="Pearson Psychotherapy Clinic Logo"
+            width="48"
+            height="48"
             class="h-9 w-9 sm:h-12 sm:w-12 object-contain rounded-full shrink-0"
           />
           <div class="leading-tight min-w-0">
